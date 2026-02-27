@@ -1,0 +1,132 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    /**
+     * SYNERGYLINK SECURITY RULES DOCUMENTATION
+     *
+     * Core Philosophy:
+     * This ruleset implements a robust ownership and collaboration model for SynergyLink. 
+     * It prioritizes "Authorization Independence" by ensuring that every document contains 
+     * all data necessary to authorize a request, avoiding expensive cross-document lookups.
+     *
+     * Data Structure:
+     * Data is organized into top-level collections (BrandProfiles, InfluencerProfiles, 
+     * CollaborationOpportunities, Messages, Partnerships) to facilitate efficient 
+     * discovery and listing while maintaining strict access controls.
+     *
+     * Key Security Decisions:
+     * 1. Public Profiles: Brand and Influencer profiles are publicly readable to support 
+     *    the platform's core discovery and matching functions.
+     * 2. Direct Messaging: Secured via a denormalized 'members' map, ensuring only 
+     *    conversation participants can read or write messages.
+     * 3. Partnerships: Managed by both the Brand and the Influencer involved, authorized 
+     *    by specific ID fields stored directly on the partnership document.
+     * 4. Relational Integrity: On document creation, the rules enforce that ownership 
+     *    fields (like userId or brandOwnerUserId) match the authenticated user's UID.
+     *
+     * Prototyping Mode:
+     * These rules enforce strict authorization (WHO can access) but remain flexible 
+     * on data schema (WHAT is stored) to allow for rapid UI/UX iteration.
+     */
+
+    // --- GLOBAL HELPER FUNCTIONS ---
+
+    /** Checks if the requester is a signed-in user. */
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    /** Checks if the requester's UID matches the provided userId. */
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    /** Verifies that a document exists and the requester is the owner. Used for updates/deletes. */
+    function isExistingOwner(userId) {
+      return resource != null && isOwner(userId);
+    }
+
+    /** Checks if the requester is a key in a members map. Used for shared access. */
+    function isMember(membersMap) {
+      return isSignedIn() && request.auth.uid in membersMap;
+    }
+
+    /** Checks if the requester is either the brand or influencer in a partnership. */
+    function isPartnershipParticipant(brandUid, influencerUid) {
+      return isSignedIn() && (request.auth.uid == brandUid || request.auth.uid == influencerUid);
+    }
+
+    // --- COLLECTION RULES ---
+
+    /**
+     * @description Publicly readable brand profiles, writeable only by the brand owner.
+     * @path /brandProfiles/{brandProfileId}
+     * @allow get, list (public); create (signed-in owner); update, delete (existing owner).
+     * @deny write (mismatched UID); update (changing the userId field).
+     * @principle Ownership-based writes with public read access for discovery.
+     */
+    match /brandProfiles/{brandProfileId} {
+      allow get, list: if true;
+      allow create: if isSignedIn() && request.resource.data.userId == request.auth.uid;
+      allow update: if isExistingOwner(resource.data.userId) && request.resource.data.userId == resource.data.userId;
+      allow delete: if isExistingOwner(resource.data.userId);
+    }
+
+    /**
+     * @description Publicly readable influencer profiles, writeable only by the influencer owner.
+     * @path /influencerProfiles/{influencerProfileId}
+     * @allow get, list (public); create (signed-in owner); update, delete (existing owner).
+     * @deny write (mismatched UID); update (changing the userId field).
+     * @principle Ownership-based writes with public read access for discovery.
+     */
+    match /influencerProfiles/{influencerProfileId} {
+      allow get, list: if true;
+      allow create: if isSignedIn() && request.resource.data.userId == request.auth.uid;
+      allow update: if isExistingOwner(resource.data.userId) && request.resource.data.userId == resource.data.userId;
+      allow delete: if isExistingOwner(resource.data.userId);
+    }
+
+    /**
+     * @description Opportunities posted by brands. Discovery is public; management is restricted to the brand owner.
+     * @path /collaborationOpportunities/{opportunityId}
+     * @allow get, list (public); create (brand owner); update, delete (brand owner).
+     * @deny write (non-owner); update (modifying brandOwnerUserId).
+     * @principle Denormalized ownership (brandOwnerUserId) enables standalone authorization.
+     */
+    match /collaborationOpportunities/{opportunityId} {
+      allow get, list: if true;
+      allow create: if isSignedIn() && request.resource.data.brandOwnerUserId == request.auth.uid;
+      allow update: if isExistingOwner(resource.data.brandOwnerUserId) && request.resource.data.brandOwnerUserId == resource.data.brandOwnerUserId;
+      allow delete: if isExistingOwner(resource.data.brandOwnerUserId);
+    }
+
+    /**
+     * @description Private direct messages between brands and influencers.
+     * @path /messages/{messageId}
+     * @allow get, list (conversation members); create (sender in members map).
+     * @deny read/write (users not in the members map).
+     * @principle Shared access pattern using a UID-based members map.
+     */
+    match /messages/{messageId} {
+      allow get, list: if isMember(resource.data.members);
+      allow create: if isSignedIn() && isMember(request.resource.data.members) && request.resource.data.senderUserId == request.auth.uid;
+      allow update: if isMember(resource.data.members) && request.resource.data.members == resource.data.members;
+      allow delete: if isMember(resource.data.members);
+    }
+
+    /**
+     * @description Formalized partnerships between brands and influencers.
+     * @path /partnerships/{partnershipId}
+     * @allow get, list (brand or influencer owner); create (either party); update (either party).
+     * @deny access by non-participants.
+     * @principle Dual-ownership authorization based on denormalized user IDs.
+     */
+    match /partnerships/{partnershipId} {
+      allow get, list: if isPartnershipParticipant(resource.data.brandOwnerUserId, resource.data.influencerUserId);
+      allow create: if isSignedIn() && (request.resource.data.brandOwnerUserId == request.auth.uid || request.resource.data.influencerUserId == request.auth.uid);
+      allow update: if isPartnershipParticipant(resource.data.brandOwnerUserId, resource.data.influencerUserId) && request.resource.data.brandOwnerUserId == resource.data.brandOwnerUserId && request.resource.data.influencerUserId == resource.data.influencerUserId;
+      allow delete: if isPartnershipParticipant(resource.data.brandOwnerUserId, resource.data.influencerUserId);
+    }
+  }
+}
