@@ -18,7 +18,7 @@ Copy and paste these three lines exactly:
 ```bash
 git remote add origin https://github.com/surajsardar0079-tech/trendcollab.git
 git branch -M main
-git push -u origin main
+git git push -u origin main
 ```
 
 ### Step 3: What to expect
