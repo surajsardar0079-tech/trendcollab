@@ -2,48 +2,46 @@
 
 TrendCollab is a high-end, secure platform connecting trend-setting brands with top-tier influencers using AI-powered matching and escrow-protected syncs.
 
+## 🛠️ How to Test Locally (FREE)
+You don't need a paid plan to test the app right here in the studio.
+
+1.  **Open the Terminal**: Click the **Terminal** tab at the bottom or press `Ctrl + \``.
+2.  **Start the App**: Type this command and press Enter:
+    ```bash
+    npm run dev
+    ```
+3.  **Preview**: Once it starts, click the local link (e.g., `http://localhost:9002`) or click the **Preview** button in the Studio toolbar.
+
+---
+
 ## 🚀 Final Steps to Push to GitHub
+If you want to save your progress permanently:
 
-Since you have your repository ready, run these **exact** commands in your **Terminal** (one by one):
-
-### Step 1: Add your files (if not already done)
+### Step 1: Add your files
 ```bash
 git add .
 git commit -m "Initial commit of TrendCollab ecosystem"
 ```
 
 ### Step 2: Link and Push
-Copy and paste these three lines exactly:
-
+Replace `<URL>` with your GitHub link (https://github.com/surajsardar0079-tech/trendcollab):
 ```bash
-git remote add origin https://github.com/surajsardar0079-tech/trendcollab.git
+git remote add origin https://github.com/surajsardar0079-tech/trendcollab
 git branch -M main
 git push -u origin main
 ```
 
-### Step 3: What to expect
-*   **Username/Password:** If GitHub asks for a password, use a **Personal Access Token (PAT)**. GitHub no longer accepts account passwords for terminal pushes.
-*   **Success:** Once you see a message like `Branch 'main' set up to track remote branch 'main' from 'origin'`, your code is live!
-
 ---
 
-## ☁️ How to Deploy with Firebase App Hosting
+## ☁️ How to Deploy (Blaze Plan Required)
+To get a public URL on the internet:
 
-**IMPORTANT: Firebase App Hosting requires the [Blaze (Pay-as-you-go) Plan](https://firebase.google.com/pricing).**
-
-Now that your code is on GitHub:
-
-1.  Go to the [Firebase Console](https://console.firebase.google.com/).
-2.  Select your **studio-7906722131-26b47** project.
-3.  **Upgrade to Blaze**: Click the **Upgrade** button in the bottom-left corner of the console.
-4.  In the left sidebar, go to **Build > App Hosting**.
-5.  Click **Get Started** (this button appears after upgrading).
-6.  Connect your GitHub account and select the `trendcollab` repository.
-7.  Follow the setup wizard. Firebase will automatically build and deploy your Next.js app to a live URL.
+1.  **Upgrade to Blaze**: Click the **Upgrade** button in the bottom-left of the Firebase Console.
+2.  **Go to App Hosting**: In the left sidebar, navigate to **Build > App Hosting**.
+3.  **Connect GitHub**: Select your `trendcollab` repository and follow the wizard.
 
 ## Technical Stack
 - **Framework**: Next.js 15 (App Router)
 - **Styling**: Tailwind CSS + ShadCN UI
-- **Database**: Firebase Firestore (Live Beta Tracking)
-- **Auth**: Firebase Authentication (Anonymous Sync)
+- **Database**: Firebase Firestore
 - **AI**: Google Genkit (Synergy Scan Engine)

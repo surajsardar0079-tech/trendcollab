@@ -17,6 +17,24 @@
       "description": "Default influencer avatar placeholder",
       "imageUrl": "https://picsum.photos/seed/influencer/200/200",
       "imageHint": "person avatar"
+    },
+    {
+      "id": "banner-default",
+      "description": "Default profile banner for users",
+      "imageUrl": "https://picsum.photos/seed/default/1200/400",
+      "imageHint": "abstract pattern"
+    },
+    {
+      "id": "portfolio-1",
+      "description": "Portfolio example 1",
+      "imageUrl": "https://picsum.photos/seed/port1/600/400",
+      "imageHint": "marketing campaign"
+    },
+    {
+      "id": "portfolio-2",
+      "description": "Portfolio example 2",
+      "imageUrl": "https://picsum.photos/seed/port2/600/400",
+      "imageHint": "social media"
     }
   ]
 }
