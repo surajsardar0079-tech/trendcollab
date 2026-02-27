@@ -7,41 +7,60 @@ export interface PortfolioItem {
 
 export interface BrandProfile {
   id: string;
+  userId: string;
   type: 'brand';
   name: string;
+  companyName?: string;
   description: string;
+  industry?: string;
+  websiteUrl?: string;
   campaignInterests: string[];
   targetAudience: string;
   budget: string;
   logo?: string;
+  logoUrl?: string;
   bannerUrl?: string;
   interests?: string[];
   values?: string[];
   portfolio?: PortfolioItem[];
+  portfolioUrls?: string[];
   followers?: string;
   engagementRate?: string;
-  safetyScore?: number; // 0-100 score for brand safety and reliability
+  safetyScore?: number;
   isPro?: boolean;
+  contactEmail?: string;
+  createdAt?: string;
+  updatedAt?: string;
 }
 
 export interface InfluencerProfile {
   id: string;
+  userId: string;
   type: 'influencer';
   name: string;
+  fullName?: string;
   description: string;
+  bio?: string;
   niche: string[];
+  contentNiches?: string[];
   audienceDemographics: string;
   socialMediaPlatforms: string[];
+  socialMediaLinks?: string[];
   pastCollaborations: string[];
+  pastCollaborationExamples?: string[];
   avatar?: string;
+  profileImageUrl?: string;
   bannerUrl?: string;
   interests?: string[];
   hobbies?: string[];
   portfolio?: PortfolioItem[];
   followers?: string;
   engagementRate?: string;
-  safetyScore?: number; // 0-100 score for content safety and reliability
+  safetyScore?: number;
   isPro?: boolean;
+  contactEmail?: string;
+  createdAt?: string;
+  updatedAt?: string;
 }
 
 export type UserProfile = BrandProfile | InfluencerProfile;
@@ -67,9 +86,11 @@ export interface Partnership {
 
 export interface Message {
   id: string;
-  senderId: string;
-  senderName: string;
-  content: string;
-  timestamp: string;
-  read: boolean;
+  conversationId: string;
+  senderUserId: string;
+  receiverUserId: string;
+  messageContent: string;
+  sentAt: string;
+  isRead: boolean;
+  attachmentUrls?: string[];
 }
