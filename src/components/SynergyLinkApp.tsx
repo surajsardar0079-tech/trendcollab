@@ -1,3 +1,4 @@
+
 "use client"
 
 import React, { useState, useEffect } from 'react';
@@ -38,7 +39,10 @@ import {
   Lock,
   ArrowRight,
   Target,
-  BarChart3
+  BarChart3,
+  Shield,
+  Star,
+  Users
 } from "lucide-react";
 import { MOCK_BRANDS, MOCK_INFLUENCERS, MOCK_PARTNERSHIPS } from '@/lib/mock-data';
 import { UserProfile, BrandProfile, InfluencerProfile, Partnership } from '@/lib/types';
@@ -46,6 +50,8 @@ import { PartnershipChart } from './dashboard/PartnershipChart';
 import { aiOpportunityMatching } from '@/ai/flows/ai-opportunity-matching';
 import { useToast } from '@/hooks/use-toast';
 import { cn } from '@/lib/utils';
+import { useAuth, useFirestore, useUser } from '@/firebase';
+import { initiateAnonymousSignIn } from '@/firebase/non-blocking-login';
 
 const INDIAN_LANGUAGES = [
   { code: 'en', name: 'English' },
@@ -59,10 +65,10 @@ const INDIAN_LANGUAGES = [
   { code: 'kn', name: 'ಕನ್ನಡ (Kannada)' },
   { code: 'ml', name: 'മലയാളം (Malayalam)' },
   { code: 'pa', name: 'ਪੰਜਾਬੀ (Punjabi)' },
-  { code: 'or', name: 'ଓଡ଼ିଆ (Odia)' },
+  { code: 'or', name: 'ਓਡ଼ਿଆ (Odia)' },
   { code: 'as', name: 'অসমীয়া (Assamese)' },
   { code: 'ks', name: 'کأشُر (Kashmiri)' },
-  { code: 'sd', name: 'سنڌي (Sindhi)' },
+  { code: 'sd', name: 'سنڌੀ (Sindhi)' },
   { code: 'sa', name: 'संस्कृतम् (Sanskrit)' },
 ];
 
@@ -72,7 +78,25 @@ export default function SynergyLinkApp() {
   const [recommendations, setRecommendations] = useState<any[]>([]);
   const [loadingAI, setLoadingAI] = useState(false);
   const [selectedLanguage, setSelectedLanguage] = useState('en');
+  const [isSplashing, setIsSplashing] = useState(true);
   const { toast } = useToast();
+  const auth = useAuth();
+  const { user } = useUser();
+
+  useEffect(() => {
+    const timer = setTimeout(() => setIsSplashing(false), 2500);
+    return () => clearTimeout(timer);
+  }, []);
+
+  const handleJoin = () => {
+    if (!user) {
+      initiateAnonymousSignIn(auth);
+      toast({
+        title: "Joining TrendCollab...",
+        description: "Setting up your secure professional profile."
+      });
+    }
+  };
 
   const toggleUserRole = () => {
     const newUser = activeUser.id === 'b1' ? MOCK_INFLUENCERS[0] : MOCK_BRANDS[0];
@@ -109,12 +133,31 @@ export default function SynergyLinkApp() {
     }
   }, [activeTab]);
 
+  if (isSplashing) {
+    return (
+      <div className="fixed inset-0 bg-background flex items-center justify-center z-[100] overflow-hidden">
+        <div className="flex flex-col items-center gap-8">
+          <div className="relative">
+            <div className="w-24 h-24 bg-primary rounded-[2rem] flex items-center justify-center text-white shadow-2xl shadow-primary/30 animate-bounce">
+              <Zap className="w-12 h-12 fill-white animate-pulse" />
+            </div>
+            <div className="absolute -inset-4 bg-primary/20 rounded-[2.5rem] blur-xl animate-pulse"></div>
+          </div>
+          <div className="space-y-2 text-center">
+            <h1 className="text-4xl font-black tracking-tighter uppercase text-foreground animate-fade-up">trendcollab</h1>
+            <p className="text-muted-foreground font-bold tracking-widest text-[10px] uppercase animate-fade-up delay-100">the secure sync ecosystem</p>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
   return (
     <div className="min-h-screen bg-[#F8FAFC] flex flex-col font-body">
       {/* Header */}
       <header className="glass-header sticky top-0 z-50 px-6 py-4 flex items-center justify-between">
-        <div className="flex items-center gap-2">
-          <div className="w-8 h-8 bg-primary rounded-lg flex items-center justify-center text-white shadow-lg shadow-primary/20">
+        <div className="flex items-center gap-2 group cursor-pointer" onClick={() => setActiveTab('dashboard')}>
+          <div className="w-8 h-8 bg-primary rounded-lg flex items-center justify-center text-white shadow-lg shadow-primary/20 group-hover:scale-110 transition-transform duration-300">
             <Zap className="w-5 h-5 fill-white" />
           </div>
           <span className="font-extrabold text-xl tracking-tighter text-foreground uppercase">trendcollab</span>
@@ -147,6 +190,11 @@ export default function SynergyLinkApp() {
           </div>
           
           <div className="flex items-center gap-3">
+            {!user && (
+              <Button onClick={handleJoin} size="sm" className="rounded-full font-bold h-9 px-6 shadow-lg shadow-primary/10">
+                Join Now
+              </Button>
+            )}
             <Button variant="ghost" size="icon" className="text-muted-foreground relative">
               <Bell className="w-5 h-5" />
               <span className="absolute top-2 right-2 w-2 h-2 bg-red-500 rounded-full border-2 border-white"></span>
@@ -213,6 +261,68 @@ export default function SynergyLinkApp() {
             
             {activeTab === 'dashboard' && (
               <div className="space-y-8">
+                {/* Introduction Section */}
+                <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 mb-8">
+                  <Card className="lg:col-span-2 rounded-[2.5rem] border-none profile-card-shadow bg-white overflow-hidden p-10 flex flex-col md:flex-row items-center gap-10">
+                    <div className="space-y-6 flex-1">
+                      <div className="inline-flex items-center gap-2 bg-primary/10 text-primary px-4 py-1.5 rounded-full">
+                        <Star className="w-4 h-4 fill-primary" />
+                        <span className="text-xs font-bold uppercase tracking-widest">New Standard</span>
+                      </div>
+                      <h2 className="text-4xl font-black tracking-tighter leading-tight">Welcome to the<br/>Professional Middleman</h2>
+                      <p className="text-muted-foreground font-medium leading-relaxed">
+                        TrendCollab is India's first end-to-end sync ecosystem. We eliminate risk by holding payments in secure escrow and vetting every profile with AI safety auditing.
+                      </p>
+                      <div className="flex items-center gap-4">
+                        <div className="flex -space-x-3">
+                          {[1, 2, 3].map(i => (
+                            <Avatar key={i} className="border-2 border-white w-10 h-10">
+                              <AvatarImage src={`https://picsum.photos/seed/user${i}/100/100`} />
+                            </Avatar>
+                          ))}
+                        </div>
+                        <p className="text-xs font-bold text-muted-foreground">+2.4k Trusted Partners</p>
+                      </div>
+                    </div>
+                    <div className="w-full md:w-64 space-y-4">
+                      <div className="bg-primary/5 rounded-3xl p-6 border border-primary/10 space-y-3">
+                        <div className="w-10 h-10 bg-primary rounded-xl flex items-center justify-center text-white shadow-lg">
+                          <ShieldCheck className="w-6 h-6" />
+                        </div>
+                        <h4 className="font-extrabold text-sm">₹9 Registration</h4>
+                        <p className="text-[11px] text-muted-foreground font-medium">Verified credentials, escrow protection, and AI matching included.</p>
+                      </div>
+                      <Button onClick={handleJoin} className="w-full h-14 rounded-2xl font-black text-base shadow-xl shadow-primary/20">Get Started</Button>
+                    </div>
+                  </Card>
+
+                  <Card className="rounded-[2.5rem] border-none profile-card-shadow bg-primary text-white p-10 relative overflow-hidden flex flex-col justify-between">
+                    <div className="absolute top-0 right-0 p-8 opacity-10">
+                      <Users className="w-32 h-32" />
+                    </div>
+                    <div className="relative z-10 space-y-4">
+                       <h3 className="text-2xl font-black tracking-tight">The Sync Protocol</h3>
+                       <p className="text-white/80 text-sm font-medium leading-relaxed">
+                         Every collaboration is backed by milestone-based releases. No more payment delays or ghosting.
+                       </p>
+                    </div>
+                    <div className="relative z-10 pt-6">
+                      <ul className="space-y-3">
+                        {[
+                          "Vetted Safety Scores",
+                          "Milestone Escrow",
+                          "Dispute Resolution",
+                          "Real-time ROI Sync"
+                        ].map((item, idx) => (
+                          <li key={idx} className="flex items-center gap-3 text-xs font-bold">
+                            <CheckCircle2 className="w-4 h-4 text-white/40" /> {item}
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  </Card>
+                </div>
+
                 <div className="flex flex-col md:flex-row justify-between items-start md:items-end gap-4">
                   <div>
                     <h1 className="text-4xl font-extrabold tracking-tighter">Hi, {activeUser.name.split(' ')[0]}</h1>
@@ -251,25 +361,6 @@ export default function SynergyLinkApp() {
                     </Card>
                   ))}
                 </div>
-
-                {/* Middleman Assurance Card */}
-                <Card className="rounded-3xl border-none profile-card-shadow bg-primary text-white p-8 relative overflow-hidden">
-                   <div className="absolute top-0 right-0 w-64 h-64 bg-white/10 rounded-full blur-3xl -mr-20 -mt-20"></div>
-                   <div className="flex flex-col md:flex-row gap-8 items-center relative z-10">
-                      <div className="p-4 bg-white/20 rounded-2xl backdrop-blur-md">
-                        <ShieldCheck className="w-12 h-12" />
-                      </div>
-                      <div className="space-y-2 flex-1">
-                        <h3 className="text-2xl font-extrabold">The TrendCollab Middleman Protocol</h3>
-                        <p className="text-white/80 text-sm font-medium max-w-xl">
-                          Your payments are held in our secure escrow. Funds are only released when both parties confirm milestone completion. Our AI monitors content for brand safety violations in real-time. This is why you choose us.
-                        </p>
-                      </div>
-                      <Button variant="secondary" className="font-bold px-8 h-12 rounded-xl group hover:pr-6 transition-all">
-                        Learn More <ArrowRight className="w-4 h-4 ml-2 group-hover:translate-x-1 transition-transform" />
-                      </Button>
-                   </div>
-                </Card>
 
                 <div className="grid grid-cols-1 xl:grid-cols-2 gap-8">
                   <Card className="rounded-3xl border-none profile-card-shadow overflow-hidden bg-white">
@@ -377,8 +468,8 @@ export default function SynergyLinkApp() {
                                 </div>
 
                                 <div className="flex items-center gap-3">
-                                   <Button className="h-12 px-10 rounded-xl font-extrabold shadow-xl shadow-primary/20 bg-primary hover:bg-primary/90 transition-all transform hover:scale-105 active:scale-95">
-                                      Connect (Safe Sync)
+                                   <Button onClick={handleJoin} className="h-12 px-10 rounded-xl font-extrabold shadow-xl shadow-primary/20 bg-primary hover:bg-primary/90 transition-all transform hover:scale-105 active:scale-95">
+                                      {user ? 'Connected' : 'Connect (Safe Sync)'}
                                    </Button>
                                    <Button variant="outline" className="h-12 px-5 rounded-xl border-2 font-bold hover:bg-muted/50 transition-colors">
                                       <Mail className="w-5 h-5" />
@@ -720,3 +811,4 @@ export default function SynergyLinkApp() {
     </div>
   );
 }
+
