@@ -1,3 +1,10 @@
+export interface PortfolioItem {
+  id: string;
+  title: string;
+  imageUrl: string;
+  description?: string;
+}
+
 export interface BrandProfile {
   id: string;
   type: 'brand';
@@ -7,6 +14,10 @@ export interface BrandProfile {
   targetAudience: string;
   budget: string;
   logo?: string;
+  bannerUrl?: string;
+  interests?: string[];
+  values?: string[];
+  portfolio?: PortfolioItem[];
 }
 
 export interface InfluencerProfile {
@@ -19,6 +30,10 @@ export interface InfluencerProfile {
   socialMediaPlatforms: string[];
   pastCollaborations: string[];
   avatar?: string;
+  bannerUrl?: string;
+  interests?: string[];
+  hobbies?: string[];
+  portfolio?: PortfolioItem[];
 }
 
 export type UserProfile = BrandProfile | InfluencerProfile;
