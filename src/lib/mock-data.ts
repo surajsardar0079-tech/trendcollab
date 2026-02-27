@@ -16,6 +16,7 @@ export const MOCK_BRANDS: BrandProfile[] = [
     followers: '1.2M',
     engagementRate: '4.8%',
     safetyScore: 98,
+    isPro: true,
     portfolio: [
       { id: 'bp1', title: 'The Linen Project', imageUrl: 'https://picsum.photos/seed/port1/600/400', description: 'Our highest converting organic linen campaign.' },
       { id: 'bp2', title: 'Zero Waste Init', imageUrl: 'https://picsum.photos/seed/port2/600/400', description: 'Documenting our move to full circularity.' }
@@ -36,6 +37,7 @@ export const MOCK_BRANDS: BrandProfile[] = [
     followers: '850K',
     engagementRate: '5.2%',
     safetyScore: 95,
+    isPro: false,
     portfolio: [
       { id: 'bp3', title: 'Flow v3.0 Launch', imageUrl: 'https://picsum.photos/seed/port3/600/400', description: 'Collaborative launch event coverage.' }
     ]
@@ -59,6 +61,7 @@ export const MOCK_INFLUENCERS: InfluencerProfile[] = [
     followers: '500K',
     engagementRate: '8.4%',
     safetyScore: 99,
+    isPro: true,
     portfolio: [
       { id: 'ip1', title: 'Patagonia Expedition', imageUrl: 'https://picsum.photos/seed/ip1/600/400', description: 'Documenting the impacts of eco-tourism in Chile.' },
       { id: 'ip2', title: 'Minimalist Nomad', imageUrl: 'https://picsum.photos/seed/ip2/600/400', description: 'Packing for a 6-month journey in one bag.' }
@@ -80,6 +83,7 @@ export const MOCK_INFLUENCERS: InfluencerProfile[] = [
     followers: '2.4M',
     engagementRate: '6.1%',
     safetyScore: 97,
+    isPro: true,
     portfolio: [
       { id: 'ip3', title: 'Ultimate Studio 2024', imageUrl: 'https://picsum.photos/seed/ip4/600/400', description: 'Building the world\'s most efficient creative desk.' }
     ]
@@ -98,7 +102,8 @@ export const MOCK_PARTNERSHIPS: Partnership[] = [
     campaignName: 'Earth Month 2024',
     metrics: { reach: 145000, engagement: 5.8, clicks: 4200 },
     escrowStatus: 'held',
-    contractValue: 45000
+    contractValue: 45000,
+    aiSynergyScore: 98
   },
   {
     id: 'p2',
@@ -111,7 +116,8 @@ export const MOCK_PARTNERSHIPS: Partnership[] = [
     campaignName: 'AI Flow Integration',
     metrics: { reach: 0, engagement: 0, clicks: 0 },
     escrowStatus: 'none',
-    contractValue: 75000
+    contractValue: 75000,
+    aiSynergyScore: 92
   }
 ];
 

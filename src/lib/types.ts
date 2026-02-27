@@ -21,6 +21,7 @@ export interface BrandProfile {
   followers?: string;
   engagementRate?: string;
   safetyScore?: number; // 0-100 score for brand safety and reliability
+  isPro?: boolean;
 }
 
 export interface InfluencerProfile {
@@ -40,6 +41,7 @@ export interface InfluencerProfile {
   followers?: string;
   engagementRate?: string;
   safetyScore?: number; // 0-100 score for content safety and reliability
+  isPro?: boolean;
 }
 
 export type UserProfile = BrandProfile | InfluencerProfile;
@@ -60,6 +62,7 @@ export interface Partnership {
   };
   escrowStatus: 'none' | 'held' | 'released' | 'disputed';
   contractValue: number;
+  aiSynergyScore?: number;
 }
 
 export interface Message {
