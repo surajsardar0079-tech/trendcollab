@@ -29,14 +29,17 @@ git push -u origin main
 
 ## ☁️ How to Deploy with Firebase App Hosting
 
+**IMPORTANT: Firebase App Hosting requires the [Blaze (Pay-as-you-go) Plan](https://firebase.google.com/pricing).**
+
 Now that your code is on GitHub:
 
 1.  Go to the [Firebase Console](https://console.firebase.google.com/).
 2.  Select your **studio-7906722131-26b47** project.
-3.  In the left sidebar, go to **Build > App Hosting**.
-4.  Click **Get Started**.
-5.  Connect your GitHub account and select the `trendcollab` repository.
-6.  Follow the setup wizard. Firebase will automatically build and deploy your Next.js app to a live URL.
+3.  **Upgrade to Blaze**: Click the **Upgrade** button in the bottom-left corner of the console.
+4.  In the left sidebar, go to **Build > App Hosting**.
+5.  Click **Get Started** (this button appears after upgrading).
+6.  Connect your GitHub account and select the `trendcollab` repository.
+7.  Follow the setup wizard. Firebase will automatically build and deploy your Next.js app to a live URL.
 
 ## Technical Stack
 - **Framework**: Next.js 15 (App Router)
