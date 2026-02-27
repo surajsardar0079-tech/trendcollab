@@ -4,25 +4,21 @@ TrendCollab is a high-end, secure platform connecting trend-setting brands with 
 
 ## 🚀 How to Push to GitHub
 
-Follow these steps to get your code into a GitHub repository.
+Follow these steps exactly. **Do NOT type the word "bash" or any backticks (`)**.
 
 ### Step 1: Open the Terminal
-Look at the **bottom of your screen**. You will see a panel with several tabs:
-*   `Output`
-*   `Debug Console`
-*   **`Terminal`** <-- CLICK THIS ONE!
-
-*If you don't see it, go to the top menu: **Terminal > New Terminal** or press `Ctrl + \`` (backtick).*
+Look at the **bottom of your screen**. Click the tab that says **Terminal**.
+*If you don't see it, go to the top menu: **Terminal > New Terminal**.*
 
 ### Step 2: Initialize Git
-In that terminal window, type this and press Enter:
-```bash
+Type this and press Enter:
+```
 git init
 ```
 
 ### Step 3: Stage and Commit
 Type these two lines (press Enter after each):
-```bash
+```
 git add .
 git commit -m "Initial commit of TrendCollab ecosystem"
 ```
@@ -35,8 +31,8 @@ git commit -m "Initial commit of TrendCollab ecosystem"
 5.  Copy the **HTTPS URL** provided (it looks like `https://github.com/your-username/trendcollab-app.git`).
 
 ### Step 5: Link and Push
-In your terminal, replace `<your-repo-url>` with the URL you just copied:
-```bash
+In your terminal, replace `<your-repo-url>` with the URL you just copied and press Enter:
+```
 git remote add origin <your-repo-url>
 git branch -M main
 git push -u origin main
