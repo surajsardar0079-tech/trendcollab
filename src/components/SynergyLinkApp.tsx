@@ -58,7 +58,6 @@ import {
 } from "lucide-react";
 import { MOCK_BRANDS, MOCK_INFLUENCERS, MOCK_PARTNERSHIPS } from '@/lib/mock-data';
 import { UserProfile, BrandProfile, InfluencerProfile, Partnership } from '@/lib/types';
-import { PartnershipChart } from './dashboard/PartnershipChart';
 import { aiOpportunityMatching } from '@/ai/flows/ai-opportunity-matching';
 import { useToast } from '@/hooks/use-toast';
 import { cn } from '@/lib/utils';
@@ -117,7 +116,7 @@ export default function SynergyLinkApp() {
   const isProfileComplete = !!(brandProfile || influencerProfile);
 
   useEffect(() => {
-    const timer = setTimeout(() => setIsSplashing(false), 2500);
+    const timer = setTimeout(() => setIsSplashing(false), 3000);
     return () => clearTimeout(timer);
   }, []);
 
@@ -331,6 +330,14 @@ export default function SynergyLinkApp() {
         <div className="flex-1 min-w-0">
           {activeTab === 'dashboard' && (
             <div className="animate-fade-up space-y-8">
+              {/* Introduction Section */}
+              <div className="space-y-4">
+                <h1 className="text-4xl font-black tracking-tight text-foreground">Welcome to TrendCollab</h1>
+                <p className="text-lg text-muted-foreground font-medium max-w-2xl leading-relaxed">
+                  The first AI-powered "Middleman" platform designed to eliminate risk in brand-influencer collaborations. We provide the safety, so you can provide the reach.
+                </p>
+              </div>
+
               <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 mb-8">
                 <Card className="lg:col-span-2 rounded-[2.5rem] border-none profile-card-shadow bg-white overflow-hidden p-10 flex flex-col md:flex-row items-center gap-10 relative">
                   <div className="space-y-6 flex-1 relative z-10">
