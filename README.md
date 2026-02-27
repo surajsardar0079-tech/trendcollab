@@ -4,18 +4,24 @@ TrendCollab is a high-end, secure platform connecting trend-setting brands with 
 
 ## 🚀 Final Steps to Push to GitHub
 
-If you have already created your repository on GitHub and copied the URL, run these final commands in your **Terminal**:
+Since you have your repository ready, run these **exact** commands in your **Terminal** (one by one):
 
-### Step 1: Link and Push
-Replace `<URL>` with the link you copied (e.g., `https://github.com/username/repo.git`):
+### Step 1: Add your files (if not already done)
+```bash
+git add .
+git commit -m "Initial commit of TrendCollab ecosystem"
+```
+
+### Step 2: Link and Push
+Copy and paste these three lines exactly:
 
 ```bash
-git remote add origin <URL>
+git remote add origin https://github.com/surajsardar0079-tech/trendcollab.git
 git branch -M main
 git push -u origin main
 ```
 
-### Step 2: What to expect
+### Step 3: What to expect
 *   **Username/Password:** If GitHub asks for a password, use a **Personal Access Token (PAT)**. GitHub no longer accepts account passwords for terminal pushes.
 *   **Success:** Once you see a message like `Branch 'main' set up to track remote branch 'main' from 'origin'`, your code is live!
 
@@ -26,10 +32,10 @@ git push -u origin main
 Now that your code is on GitHub:
 
 1.  Go to the [Firebase Console](https://console.firebase.google.com/).
-2.  Select your **TrendCollab** project.
+2.  Select your **studio-7906722131-26b47** project.
 3.  In the left sidebar, go to **Build > App Hosting**.
 4.  Click **Get Started**.
-5.  Connect your GitHub account and select the `trendcollab-app` repository.
+5.  Connect your GitHub account and select the `trendcollab` repository.
 6.  Follow the setup wizard. Firebase will automatically build and deploy your Next.js app to a live URL.
 
 ## Technical Stack
