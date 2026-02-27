@@ -18,6 +18,8 @@ export interface BrandProfile {
   interests?: string[];
   values?: string[];
   portfolio?: PortfolioItem[];
+  followers?: string;
+  engagementRate?: string;
 }
 
 export interface InfluencerProfile {
@@ -34,6 +36,8 @@ export interface InfluencerProfile {
   interests?: string[];
   hobbies?: string[];
   portfolio?: PortfolioItem[];
+  followers?: string;
+  engagementRate?: string;
 }
 
 export type UserProfile = BrandProfile | InfluencerProfile;

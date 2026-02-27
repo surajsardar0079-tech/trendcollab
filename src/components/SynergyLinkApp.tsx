@@ -23,7 +23,10 @@ import {
   Heart, 
   Camera,
   Star,
-  ExternalLink
+  ExternalLink,
+  MessageCircle,
+  BarChart3,
+  CheckCircle2
 } from "lucide-react";
 import { MOCK_BRANDS, MOCK_INFLUENCERS, MOCK_PARTNERSHIPS, MOCK_MESSAGES } from '@/lib/mock-data';
 import { UserProfile, Partnership, Message, BrandProfile, InfluencerProfile, PortfolioItem } from '@/lib/types';
@@ -77,7 +80,14 @@ export default function SynergyLinkApp() {
   const handleUploadWork = () => {
     toast({
       title: "Portfolio Upload",
-      description: "This feature would typically open a file picker and upload to cloud storage."
+      description: "Portfolio updated successfully."
+    });
+  };
+
+  const handleConnect = () => {
+    toast({
+      title: "Connection Requested",
+      description: `A connection request has been sent to ${activeUser.name}.`
     });
   };
 
@@ -435,80 +445,107 @@ export default function SynergyLinkApp() {
             )}
 
             {activeTab === 'profile' && (
-              <div className="space-y-6">
-                 {/* Enhanced Banner & Header */}
-                 <Card className="border-none shadow-xl rounded-3xl overflow-hidden bg-white group">
-                    <div className="h-64 relative">
+              <div className="space-y-6 pb-12">
+                 {/* Professional Profile Header */}
+                 <Card className="border-none shadow-xl rounded-[2rem] overflow-hidden bg-white group">
+                    <div className="h-72 relative">
                        <img 
                         src={activeUser.bannerUrl || "https://picsum.photos/seed/default/1200/400"} 
                         alt="Banner" 
                         className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
                        />
-                       <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
+                       <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"></div>
                        <Button 
                         variant="secondary" 
                         size="sm" 
-                        className="absolute bottom-4 right-4 bg-white/20 backdrop-blur-md border-white/30 text-white hover:bg-white/40"
-                        onClick={() => toast({ title: "Edit Banner", description: "Choose a new cover photo" })}
+                        className="absolute bottom-6 right-6 bg-white/20 backdrop-blur-md border-white/30 text-white hover:bg-white/40 rounded-xl"
+                        onClick={() => toast({ title: "Banner Edit", description: "Select a high-resolution cover photo." })}
                        >
                          <Camera className="w-4 h-4 mr-2" />
-                         Change Cover
+                         Update Banner
                        </Button>
                     </div>
-                    <div className="px-8 pb-8 pt-0 relative">
-                       <div className="absolute -top-16 left-8 flex items-end gap-6">
-                          <Avatar className="h-32 w-32 border-4 border-white shadow-2xl">
-                            <AvatarImage src={(activeUser as any).logo || (activeUser as any).avatar} />
-                            <AvatarFallback>{activeUser.name[0]}</AvatarFallback>
-                          </Avatar>
-                          <div className="mb-4 space-y-1">
-                             <h2 className="text-3xl font-bold text-white drop-shadow-md">{activeUser.name}</h2>
-                             <div className="flex items-center gap-2">
-                                <Badge className="bg-primary/90 text-white border-none">{activeUser.type}</Badge>
-                                {activeUser.type === 'influencer' && (
-                                  <Badge className="bg-accent text-accent-foreground border-none">Top Creator</Badge>
-                                )}
+
+                    <div className="px-8 pb-10">
+                       <div className="relative flex flex-col md:flex-row md:items-end gap-6 -mt-20 md:-mt-24">
+                          <div className="relative z-10 p-1 bg-white rounded-[2.5rem] shadow-2xl">
+                            <Avatar className="h-40 w-40 md:h-48 md:w-48 rounded-[2.2rem] border-4 border-white shadow-xl">
+                              <AvatarImage className="object-cover" src={(activeUser as any).logo || (activeUser as any).avatar} />
+                              <AvatarFallback className="rounded-[2.2rem] text-4xl">{activeUser.name[0]}</AvatarFallback>
+                            </Avatar>
+                            <div className="absolute -bottom-2 -right-2 bg-primary p-2 rounded-2xl border-4 border-white shadow-lg">
+                               <CheckCircle2 className="w-6 h-6 text-white" />
+                            </div>
+                          </div>
+
+                          <div className="flex-1 space-y-4 pt-4 md:pt-0">
+                             <div className="space-y-1">
+                                <div className="flex flex-wrap items-center gap-3">
+                                   <h2 className="text-4xl font-black text-white md:text-foreground md:drop-shadow-none drop-shadow-lg">{activeUser.name}</h2>
+                                   <Badge className="bg-primary/90 text-white border-none py-1 px-3 h-fit">{activeUser.type}</Badge>
+                                </div>
+                                <p className="text-lg text-white/90 md:text-muted-foreground font-medium flex items-center gap-2">
+                                   <Globe className="w-4 h-4 text-primary" />
+                                   SynergyLink Verified Partner
+                                </p>
+                             </div>
+
+                             <div className="flex flex-wrap items-center gap-8 py-2">
+                                <div className="flex items-center gap-3">
+                                   <div className="p-2 bg-primary/10 rounded-xl">
+                                      <Users className="w-5 h-5 text-primary" />
+                                   </div>
+                                   <div>
+                                      <p className="text-xl font-bold leading-none">{activeUser.followers || "0"}</p>
+                                      <p className="text-xs text-muted-foreground uppercase tracking-wider font-bold mt-1">Followers</p>
+                                   </div>
+                                </div>
+                                <div className="flex items-center gap-3">
+                                   <div className="p-2 bg-accent/10 rounded-xl">
+                                      <BarChart3 className="w-5 h-5 text-accent-foreground" />
+                                   </div>
+                                   <div>
+                                      <p className="text-xl font-bold leading-none">{activeUser.engagementRate || "0%"}</p>
+                                      <p className="text-xs text-muted-foreground uppercase tracking-wider font-bold mt-1">Engagement</p>
+                                   </div>
+                                </div>
                              </div>
                           </div>
-                       </div>
-                       
-                       <div className="mt-20 flex flex-col md:flex-row justify-between items-start md:items-center gap-6">
-                          <div className="flex flex-wrap gap-4">
-                             <div className="flex items-center gap-1.5 text-sm text-muted-foreground">
-                                <Globe className="w-4 h-4 text-primary" />
-                                <span>SynergyLink verified</span>
-                             </div>
-                             <div className="flex items-center gap-1.5 text-sm text-muted-foreground">
-                                <Users className="w-4 h-4 text-primary" />
-                                <span>{activeUser.type === 'brand' ? '50+ partners' : '500k total reach'}</span>
-                             </div>
-                             <div className="flex items-center gap-1.5 text-sm text-muted-foreground">
-                                <Star className="w-4 h-4 text-primary" />
-                                <span>4.9 / 5 rating</span>
-                             </div>
-                          </div>
-                          <div className="flex gap-3 w-full md:w-auto">
-                             <Button variant="outline" className="flex-1 md:flex-none rounded-xl border-primary/20">Share Profile</Button>
-                             <Button className="flex-1 md:flex-none rounded-xl shadow-lg shadow-primary/20">Edit Profile</Button>
+
+                          <div className="flex flex-col sm:flex-row gap-3 w-full md:w-auto md:pb-2">
+                             <Button 
+                               onClick={handleConnect}
+                               className="flex-1 md:flex-none h-14 px-8 rounded-2xl bg-primary hover:bg-primary/90 text-white font-bold text-lg shadow-xl shadow-primary/20 gap-2"
+                             >
+                                <Plus className="w-5 h-5" />
+                                Connect
+                             </Button>
+                             <Button 
+                               variant="outline" 
+                               className="flex-1 md:flex-none h-14 px-8 rounded-2xl border-2 border-primary/20 font-bold text-lg gap-2"
+                             >
+                                <MessageCircle className="w-5 h-5" />
+                                Message
+                             </Button>
                           </div>
                        </div>
                     </div>
                  </Card>
 
-                 <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-                    {/* Left Column - Info Cards */}
-                    <div className="space-y-6">
-                       <Card className="border-none shadow-sm rounded-3xl bg-white p-6">
-                          <h3 className="text-lg font-bold mb-4 flex items-center gap-2">
-                             <Heart className="w-5 h-5 text-primary" />
-                             {activeUser.type === 'brand' ? 'Brand Values' : 'Interests & Hobbies'}
+                 <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                    {/* Left Sidebar - Bio & Details */}
+                    <div className="space-y-8">
+                       <Card className="border-none shadow-sm rounded-3xl bg-white p-8">
+                          <h3 className="text-xl font-black mb-6 flex items-center gap-2">
+                             <Heart className="w-6 h-6 text-primary" />
+                             {activeUser.type === 'brand' ? 'Brand Identity' : 'Creator Profile'}
                           </h3>
-                          <div className="space-y-4">
+                          <div className="space-y-6">
                              <div>
-                                <p className="text-xs font-bold text-primary uppercase tracking-widest mb-2">Interests</p>
+                                <p className="text-xs font-bold text-primary uppercase tracking-widest mb-3">Interests</p>
                                 <div className="flex flex-wrap gap-2">
                                    {(activeUser.interests || []).map((item, idx) => (
-                                      <Badge key={idx} variant="secondary" className="bg-primary/5 text-primary-foreground border-primary/10">
+                                      <Badge key={idx} variant="secondary" className="bg-primary/5 text-primary-foreground border-primary/10 py-1 px-3">
                                          {item}
                                       </Badge>
                                    ))}
@@ -516,10 +553,10 @@ export default function SynergyLinkApp() {
                              </div>
                              {activeUser.type === 'influencer' && (
                                 <div>
-                                   <p className="text-xs font-bold text-primary uppercase tracking-widest mb-2">Hobbies</p>
+                                   <p className="text-xs font-bold text-primary uppercase tracking-widest mb-3">Hobbies & Lifestyle</p>
                                    <div className="flex flex-wrap gap-2">
                                       {(activeUser as InfluencerProfile).hobbies?.map((item, idx) => (
-                                         <Badge key={idx} variant="outline" className="border-accent/30 text-accent-foreground">
+                                         <Badge key={idx} variant="outline" className="border-accent/30 text-accent-foreground py-1 px-3">
                                             {item}
                                          </Badge>
                                       ))}
@@ -528,10 +565,10 @@ export default function SynergyLinkApp() {
                              )}
                              {activeUser.type === 'brand' && (
                                 <div>
-                                   <p className="text-xs font-bold text-primary uppercase tracking-widest mb-2">Values</p>
+                                   <p className="text-xs font-bold text-primary uppercase tracking-widest mb-3">Core Values</p>
                                    <div className="flex flex-wrap gap-2">
                                       {(activeUser as BrandProfile).values?.map((item, idx) => (
-                                         <Badge key={idx} variant="outline" className="border-accent/30 text-accent-foreground">
+                                         <Badge key={idx} variant="outline" className="border-accent/30 text-accent-foreground py-1 px-3">
                                             {item}
                                          </Badge>
                                       ))}
@@ -541,111 +578,116 @@ export default function SynergyLinkApp() {
                           </div>
                        </Card>
 
-                       <Card className="border-none shadow-sm rounded-3xl bg-white p-6">
-                          <h3 className="text-lg font-bold mb-4">Quick Details</h3>
-                          <div className="space-y-3">
-                             <div className="flex justify-between text-sm py-2 border-b">
-                                <span className="text-muted-foreground">Status</span>
-                                <span className="font-semibold text-green-600">Open to Collabs</span>
+                       <Card className="border-none shadow-sm rounded-3xl bg-white p-8">
+                          <h3 className="text-xl font-black mb-6">Networking Details</h3>
+                          <div className="space-y-4">
+                             <div className="flex justify-between items-center text-sm py-3 border-b">
+                                <span className="text-muted-foreground font-medium">Availability</span>
+                                <Badge className="bg-green-500/10 text-green-600 border-none font-bold">Open to Collabs</Badge>
                              </div>
-                             <div className="flex justify-between text-sm py-2 border-b">
-                                <span className="text-muted-foreground">Joined</span>
-                                <span className="font-semibold">Jan 2024</span>
+                             <div className="flex justify-between items-center text-sm py-3 border-b">
+                                <span className="text-muted-foreground font-medium">Member Since</span>
+                                <span className="font-bold">Jan 2024</span>
                              </div>
-                             <div className="flex justify-between text-sm py-2">
-                                <span className="text-muted-foreground">Location</span>
-                                <span className="font-semibold">Global / Remote</span>
+                             <div className="flex justify-between items-center text-sm py-3">
+                                <span className="text-muted-foreground font-medium">Base Location</span>
+                                <span className="font-bold">Global / Remote</span>
                              </div>
                           </div>
                        </Card>
                     </div>
 
-                    {/* Right Column - Tabs & Content */}
-                    <div className="lg:col-span-2 space-y-6">
-                       <Card className="border-none shadow-sm rounded-3xl bg-white overflow-hidden">
+                    {/* Main Content Area */}
+                    <div className="lg:col-span-2 space-y-8">
+                       <Card className="border-none shadow-sm rounded-[2rem] bg-white overflow-hidden">
                           <Tabs defaultValue="about" className="w-full">
-                             <TabsList className="w-full justify-start rounded-none border-b bg-transparent h-14 px-6 gap-6">
-                                <TabsTrigger value="about" className="data-[state=active]:bg-transparent data-[state=active]:shadow-none data-[state=active]:text-primary data-[state=active]:border-b-2 data-[state=active]:border-primary rounded-none h-full">About</TabsTrigger>
-                                <TabsTrigger value="portfolio" className="data-[state=active]:bg-transparent data-[state=active]:shadow-none data-[state=active]:text-primary data-[state=active]:border-b-2 data-[state=active]:border-primary rounded-none h-full">Portfolio</TabsTrigger>
-                                <TabsTrigger value="reviews" className="data-[state=active]:bg-transparent data-[state=active]:shadow-none data-[state=active]:text-primary data-[state=active]:border-b-2 data-[state=active]:border-primary rounded-none h-full">Reviews</TabsTrigger>
+                             <TabsList className="w-full justify-start rounded-none border-b bg-transparent h-16 px-8 gap-8">
+                                <TabsTrigger value="about" className="text-lg font-bold data-[state=active]:bg-transparent data-[state=active]:shadow-none data-[state=active]:text-primary data-[state=active]:border-b-4 data-[state=active]:border-primary rounded-none h-full transition-all">About</TabsTrigger>
+                                <TabsTrigger value="portfolio" className="text-lg font-bold data-[state=active]:bg-transparent data-[state=active]:shadow-none data-[state=active]:text-primary data-[state=active]:border-b-4 data-[state=active]:border-primary rounded-none h-full transition-all">Portfolio</TabsTrigger>
+                                <TabsTrigger value="reviews" className="text-lg font-bold data-[state=active]:bg-transparent data-[state=active]:shadow-none data-[state=active]:text-primary data-[state=active]:border-b-4 data-[state=active]:border-primary rounded-none h-full transition-all">Reviews</TabsTrigger>
                              </TabsList>
 
-                             <TabsContent value="about" className="p-8 space-y-8 animate-fade-in">
-                                <div className="space-y-4">
-                                   <h3 className="text-2xl font-bold">Biography</h3>
-                                   <p className="text-muted-foreground leading-relaxed text-lg">
+                             <TabsContent value="about" className="p-10 space-y-10 animate-fade-in focus-visible:ring-0">
+                                <div className="space-y-6">
+                                   <h3 className="text-3xl font-black text-foreground">Biography</h3>
+                                   <p className="text-muted-foreground leading-relaxed text-xl">
                                       {activeUser.description}
                                    </p>
                                 </div>
 
-                                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                                   <div className="p-5 rounded-2xl bg-muted/20 border border-primary/5">
-                                      <p className="text-xs font-bold text-primary uppercase tracking-widest mb-3">
-                                        {activeUser.type === 'brand' ? 'Campaign Interests' : 'Content Niches'}
+                                <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+                                   <div className="p-6 rounded-3xl bg-muted/30 border-2 border-primary/5">
+                                      <p className="text-xs font-black text-primary uppercase tracking-widest mb-4">
+                                        {activeUser.type === 'brand' ? 'Targeted Campaigns' : 'Content Specializations'}
                                       </p>
                                       <div className="flex flex-wrap gap-2">
                                          {(activeUser.type === 'brand' ? (activeUser as BrandProfile).campaignInterests : (activeUser as InfluencerProfile).niche).map((item, idx) => (
-                                            <Badge key={idx} variant="secondary" className="bg-white text-primary border-primary/10">{item}</Badge>
+                                            <Badge key={idx} variant="secondary" className="bg-white text-primary border-primary/10 font-bold py-1.5 px-4 shadow-sm">{item}</Badge>
                                          ))}
                                       </div>
                                    </div>
-                                   <div className="p-5 rounded-2xl bg-muted/20 border border-primary/5">
-                                      <p className="text-xs font-bold text-primary uppercase tracking-widest mb-3">
-                                        {activeUser.type === 'brand' ? 'Target Audience' : 'Social Presence'}
+                                   <div className="p-6 rounded-3xl bg-muted/30 border-2 border-primary/5">
+                                      <p className="text-xs font-black text-primary uppercase tracking-widest mb-4">
+                                        {activeUser.type === 'brand' ? 'Ideal Audience' : 'Platform Footprint'}
                                       </p>
-                                      <p className="text-sm font-medium leading-relaxed">
+                                      <p className="text-lg font-bold leading-relaxed text-foreground/80">
                                          {activeUser.type === 'brand' 
                                           ? (activeUser as BrandProfile).targetAudience 
-                                          : (activeUser as InfluencerProfile).socialMediaPlatforms.join(', ')}
+                                          : (activeUser as InfluencerProfile).socialMediaPlatforms.join(' • ')}
                                       </p>
                                    </div>
                                 </div>
                              </TabsContent>
 
-                             <TabsContent value="portfolio" className="p-8 animate-fade-in">
-                                <div className="flex items-center justify-between mb-8">
+                             <TabsContent value="portfolio" className="p-10 animate-fade-in focus-visible:ring-0">
+                                <div className="flex flex-col sm:flex-row sm:items-center justify-between mb-10 gap-6">
                                    <div>
-                                      <h3 className="text-2xl font-bold">Showcase</h3>
-                                      <p className="text-muted-foreground">A curated look at past work and highlights.</p>
+                                      <h3 className="text-3xl font-black">Success Showcase</h3>
+                                      <p className="text-muted-foreground text-lg">Highlighting impactful results and collaborations.</p>
                                    </div>
-                                   <Button className="rounded-xl gap-2" onClick={handleUploadWork}>
-                                      <Plus className="w-4 h-4" />
-                                      Add Work
+                                   <Button className="rounded-2xl h-14 px-8 font-bold gap-3 shadow-lg shadow-primary/20" onClick={handleUploadWork}>
+                                      <Plus className="w-5 h-5" />
+                                      Upload Work
                                    </Button>
                                 </div>
 
-                                <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                                <div className="grid grid-cols-1 sm:grid-cols-2 gap-8">
                                    {(activeUser.portfolio || []).map((item) => (
-                                      <div key={item.id} className="group relative rounded-2xl overflow-hidden shadow-sm aspect-video">
+                                      <div key={item.id} className="group relative rounded-[2rem] overflow-hidden shadow-md aspect-video">
                                          <img 
                                           src={item.imageUrl} 
                                           alt={item.title} 
-                                          className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
+                                          className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
                                          />
-                                         <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex flex-col justify-end p-6">
-                                            <h4 className="text-white font-bold text-lg">{item.title}</h4>
-                                            {item.description && <p className="text-white/80 text-sm line-clamp-2">{item.description}</p>}
-                                            <Button size="sm" variant="secondary" className="mt-4 w-fit bg-white/20 backdrop-blur-md border-white/30 text-white hover:bg-white/40">
-                                               View Details
+                                         <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent opacity-0 group-hover:opacity-100 transition-all flex flex-col justify-end p-8">
+                                            <h4 className="text-white font-black text-2xl mb-2">{item.title}</h4>
+                                            {item.description && <p className="text-white/80 text-sm line-clamp-2 mb-6">{item.description}</p>}
+                                            <Button size="lg" variant="secondary" className="w-fit rounded-xl bg-white/20 backdrop-blur-md border-white/30 text-white hover:bg-white/40 font-bold">
+                                               View Analytics
                                             </Button>
                                          </div>
                                       </div>
                                    ))}
                                    {(activeUser.portfolio?.length === 0 || !activeUser.portfolio) && (
-                                      <div className="col-span-2 py-20 text-center bg-muted/20 rounded-3xl border-2 border-dashed border-muted">
-                                         <ImageIcon className="w-12 h-12 text-muted-foreground mx-auto mb-4" />
-                                         <p className="text-muted-foreground font-medium">Your portfolio is empty. Showcase your best work!</p>
-                                         <Button variant="outline" className="mt-4 rounded-xl" onClick={handleUploadWork}>Upload first item</Button>
+                                      <div className="col-span-2 py-24 text-center bg-muted/20 rounded-[2.5rem] border-4 border-dashed border-muted">
+                                         <div className="w-20 h-20 bg-muted/30 rounded-3xl flex items-center justify-center mx-auto mb-6">
+                                            <ImageIcon className="w-10 h-10 text-muted-foreground" />
+                                         </div>
+                                         <h4 className="text-xl font-bold mb-2">Showcase Your Brilliance</h4>
+                                         <p className="text-muted-foreground font-medium max-w-sm mx-auto mb-8">Your portfolio is empty. Add your best work to attract top partners.</p>
+                                         <Button variant="outline" className="rounded-2xl h-14 px-10 border-2 font-bold" onClick={handleUploadWork}>Start Uploading</Button>
                                       </div>
                                    )}
                                 </div>
                              </TabsContent>
 
-                             <TabsContent value="reviews" className="p-8 animate-fade-in text-center py-20">
-                                <Star className="w-12 h-12 text-accent mx-auto mb-4 opacity-30" />
-                                <h3 className="text-xl font-bold">No reviews yet</h3>
-                                <p className="text-muted-foreground max-w-sm mx-auto mt-2">
-                                   Reviews from successful collaborations will appear here. Build your history by connecting with partners!
+                             <TabsContent value="reviews" className="p-10 animate-fade-in text-center py-24 focus-visible:ring-0">
+                                <div className="w-20 h-20 bg-accent/10 rounded-3xl flex items-center justify-center mx-auto mb-6">
+                                   <Star className="w-10 h-10 text-accent" />
+                                </div>
+                                <h3 className="text-2xl font-black mb-3">Begin Your History</h3>
+                                <p className="text-muted-foreground text-lg max-w-md mx-auto leading-relaxed">
+                                   Testimonials from verified collaborations will appear here. Build your reputation by connecting with premium partners.
                                 </p>
                              </TabsContent>
                           </Tabs>

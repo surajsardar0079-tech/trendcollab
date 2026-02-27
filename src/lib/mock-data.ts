@@ -13,6 +13,8 @@ export const MOCK_BRANDS: BrandProfile[] = [
     bannerUrl: 'https://picsum.photos/seed/ecobanner/1200/400',
     interests: ['Sustainability', 'Ethical Fashion', 'Circular Economy'],
     values: ['Eco-friendly', 'Fair Trade', 'Transparency'],
+    followers: '1.2M',
+    engagementRate: '4.8%',
     portfolio: [
       { id: 'bp1', title: 'Summer Collection 2023', imageUrl: 'https://picsum.photos/seed/port1/600/400', description: 'Our latest organic linen collection.' },
       { id: 'bp2', title: 'Recycling Initiative', imageUrl: 'https://picsum.photos/seed/port2/600/400', description: 'Zero waste manufacturing process.' }
@@ -30,6 +32,8 @@ export const MOCK_BRANDS: BrandProfile[] = [
     bannerUrl: 'https://picsum.photos/seed/techbanner/1200/400',
     interests: ['Automation', 'Software Development', 'Future of Work'],
     values: ['Innovation', 'Efficiency', 'Accessibility'],
+    followers: '850K',
+    engagementRate: '5.2%',
     portfolio: [
       { id: 'bp3', title: 'Productivity App v2.0', imageUrl: 'https://picsum.photos/seed/port3/600/400' },
       { id: 'bp4', title: 'Remote Work Guide', imageUrl: 'https://picsum.photos/seed/port4/600/400' }
@@ -51,6 +55,8 @@ export const MOCK_INFLUENCERS: InfluencerProfile[] = [
     bannerUrl: 'https://picsum.photos/seed/alexbanner/1200/400',
     interests: ['Eco-Tourism', 'Photography', 'Outdoor Adventure'],
     hobbies: ['Hiking', 'Film Photography', 'Vegan Cooking'],
+    followers: '500K',
+    engagementRate: '8.4%',
     portfolio: [
       { id: 'ip1', title: 'Iceland Expedition', imageUrl: 'https://picsum.photos/seed/ip1/600/400', description: 'A cinematic look at the land of fire and ice.' },
       { id: 'ip2', title: 'Minimalist Travel Guide', imageUrl: 'https://picsum.photos/seed/ip2/600/400', description: 'Packing light and traveling sustainably.' },
@@ -70,6 +76,8 @@ export const MOCK_INFLUENCERS: InfluencerProfile[] = [
     bannerUrl: 'https://picsum.photos/seed/sarahbanner/1200/400',
     interests: ['AI', 'Smart Home', 'Mechanical Keyboards'],
     hobbies: ['Coding', 'E-Sports', '3D Printing'],
+    followers: '2.4M',
+    engagementRate: '6.1%',
     portfolio: [
       { id: 'ip4', title: 'Desk Setup 2024', imageUrl: 'https://picsum.photos/seed/ip4/600/400' },
       { id: 'ip5', title: 'Mechanical Keyboard Build', imageUrl: 'https://picsum.photos/seed/ip5/600/400' }
