@@ -1,0 +1,22 @@
+{
+  "placeholderImages": [
+    {
+      "id": "hero-bg",
+      "description": "Professional networking and collaboration illustration",
+      "imageUrl": "https://picsum.photos/seed/synergy/1200/600",
+      "imageHint": "business networking"
+    },
+    {
+      "id": "brand-placeholder",
+      "description": "Default brand logo placeholder",
+      "imageUrl": "https://picsum.photos/seed/brand/200/200",
+      "imageHint": "brand logo"
+    },
+    {
+      "id": "influencer-placeholder",
+      "description": "Default influencer avatar placeholder",
+      "imageUrl": "https://picsum.photos/seed/influencer/200/200",
+      "imageHint": "person avatar"
+    }
+  ]
+}
