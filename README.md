@@ -10,18 +10,19 @@ Follow these steps exactly. **Do NOT type the word "bash" or any backticks (`)**
 Look at the **bottom of your screen**. Click the tab that says **Terminal**.
 *If you don't see it, go to the top menu: **Terminal > New Terminal**.*
 
-### Step 2: Initialize Git
+### Step 2: Initialize Git (You likely already did this)
 Type this and press Enter:
 ```
 git init
 ```
 
-### Step 3: Stage and Commit
+### Step 3: Stage and Commit (You likely already did this)
 Type these two lines (press Enter after each):
 ```
 git add .
 git commit -m "Initial commit of TrendCollab ecosystem"
 ```
+*If it says "nothing to commit, working tree clean", you have already finished this step!*
 
 ### Step 4: Create a Repository on GitHub
 1.  Log in to [github.com](https://github.com/).
