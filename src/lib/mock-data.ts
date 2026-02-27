@@ -8,13 +8,14 @@ export const MOCK_BRANDS: BrandProfile[] = [
     description: 'Leading sustainable fashion brand dedicated to ethical manufacturing and organic materials. We are redefining the future of apparel with transparency.',
     campaignInterests: ['Sustainable Living', 'Eco-Fashion', 'Earth Day 2024'],
     targetAudience: 'Conscious consumers looking for quality, style, and ethics.',
-    budget: '$5k - $15k',
+    budget: '₹50k - ₹1.5L',
     logo: 'https://picsum.photos/seed/brand1/200/200',
     bannerUrl: 'https://picsum.photos/seed/ecobanner/1200/400',
     interests: ['Circular Economy', 'Ethical Sourcing', 'Textile Innovation'],
     values: ['Transparency', 'Kindness', 'Resilience'],
     followers: '1.2M',
     engagementRate: '4.8%',
+    safetyScore: 98,
     portfolio: [
       { id: 'bp1', title: 'The Linen Project', imageUrl: 'https://picsum.photos/seed/port1/600/400', description: 'Our highest converting organic linen campaign.' },
       { id: 'bp2', title: 'Zero Waste Init', imageUrl: 'https://picsum.photos/seed/port2/600/400', description: 'Documenting our move to full circularity.' }
@@ -27,13 +28,14 @@ export const MOCK_BRANDS: BrandProfile[] = [
     description: 'Cloud-native productivity suite for the modern remote worker. We build tools that empower deep work and global collaboration.',
     campaignInterests: ['SaaS Growth', 'Remote Culture', 'Deep Work'],
     targetAudience: 'Tech professionals, founders, and knowledge workers.',
-    budget: '$10k - $30k',
+    budget: '₹1L - ₹3L',
     logo: 'https://picsum.photos/seed/brand2/200/200',
     bannerUrl: 'https://picsum.photos/seed/techbanner/1200/400',
     interests: ['Automation', 'AI', 'Distributed Teams'],
     values: ['Efficiency', 'Innovation', 'Flow'],
     followers: '850K',
     engagementRate: '5.2%',
+    safetyScore: 95,
     portfolio: [
       { id: 'bp3', title: 'Flow v3.0 Launch', imageUrl: 'https://picsum.photos/seed/port3/600/400', description: 'Collaborative launch event coverage.' }
     ]
@@ -56,6 +58,7 @@ export const MOCK_INFLUENCERS: InfluencerProfile[] = [
     hobbies: ['Alpine Hiking', 'Surfing', 'Boutique Coffee'],
     followers: '500K',
     engagementRate: '8.4%',
+    safetyScore: 99,
     portfolio: [
       { id: 'ip1', title: 'Patagonia Expedition', imageUrl: 'https://picsum.photos/seed/ip1/600/400', description: 'Documenting the impacts of eco-tourism in Chile.' },
       { id: 'ip2', title: 'Minimalist Nomad', imageUrl: 'https://picsum.photos/seed/ip2/600/400', description: 'Packing for a 6-month journey in one bag.' }
@@ -76,6 +79,7 @@ export const MOCK_INFLUENCERS: InfluencerProfile[] = [
     hobbies: ['Building Keyboards', 'Chess', '3D Printing'],
     followers: '2.4M',
     engagementRate: '6.1%',
+    safetyScore: 97,
     portfolio: [
       { id: 'ip3', title: 'Ultimate Studio 2024', imageUrl: 'https://picsum.photos/seed/ip4/600/400', description: 'Building the world\'s most efficient creative desk.' }
     ]
@@ -92,7 +96,9 @@ export const MOCK_PARTNERSHIPS: Partnership[] = [
     status: 'active',
     startDate: '2024-03-01',
     campaignName: 'Earth Month 2024',
-    metrics: { reach: 145000, engagement: 5.8, clicks: 4200 }
+    metrics: { reach: 145000, engagement: 5.8, clicks: 4200 },
+    escrowStatus: 'held',
+    contractValue: 45000
   },
   {
     id: 'p2',
@@ -103,7 +109,9 @@ export const MOCK_PARTNERSHIPS: Partnership[] = [
     status: 'pending',
     startDate: '2024-04-15',
     campaignName: 'AI Flow Integration',
-    metrics: { reach: 0, engagement: 0, clicks: 0 }
+    metrics: { reach: 0, engagement: 0, clicks: 0 },
+    escrowStatus: 'none',
+    contractValue: 75000
   }
 ];
 

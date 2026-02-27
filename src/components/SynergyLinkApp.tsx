@@ -32,10 +32,13 @@ import {
   MousePointer2,
   Mail,
   MoreHorizontal,
-  Languages
+  Languages,
+  ShieldAlert,
+  Wallet,
+  Lock
 } from "lucide-react";
 import { MOCK_BRANDS, MOCK_INFLUENCERS, MOCK_PARTNERSHIPS } from '@/lib/mock-data';
-import { UserProfile, BrandProfile, InfluencerProfile } from '@/lib/types';
+import { UserProfile, BrandProfile, InfluencerProfile, Partnership } from '@/lib/types';
 import { PartnershipChart } from './dashboard/PartnershipChart';
 import { aiOpportunityMatching } from '@/ai/flows/ai-opportunity-matching';
 import { useToast } from '@/hooks/use-toast';
@@ -69,7 +72,7 @@ export default function SynergyLinkApp() {
   const { toast } = useToast();
 
   const toggleUserRole = () => {
-    const newUser = activeUser.type === 'brand' ? MOCK_INFLUENCERS[0] : MOCK_BRANDS[0];
+    const newUser = activeUser.id === 'b1' ? MOCK_INFLUENCERS[0] : MOCK_BRANDS[0];
     setActiveUser(newUser);
     toast({
       title: "Identity Switched",
@@ -111,7 +114,7 @@ export default function SynergyLinkApp() {
           <div className="w-8 h-8 bg-primary rounded-lg flex items-center justify-center text-white shadow-lg shadow-primary/20">
             <Zap className="w-5 h-5 fill-white" />
           </div>
-          <span className="font-extrabold text-xl tracking-tighter text-foreground">trendcollab</span>
+          <span className="font-extrabold text-xl tracking-tighter text-foreground uppercase">trendcollab</span>
         </div>
 
         <div className="flex items-center gap-4">
@@ -188,7 +191,7 @@ export default function SynergyLinkApp() {
                     <h4 className="font-extrabold text-sm">Professional Tier</h4>
                     <Badge className="bg-primary text-white text-[9px] font-bold px-1.5 py-0 border-none">NEW</Badge>
                   </div>
-                  <p className="text-[11px] text-muted-foreground font-medium">Get verified for just <span className="text-primary font-bold">₹9.00</span></p>
+                  <p className="text-[11px] text-muted-foreground font-medium">Verify your profile for just <span className="text-primary font-bold">₹9.00</span></p>
                   <Button size="sm" className="w-full rounded-lg font-bold text-[11px] py-0 h-8" onClick={toggleUserRole}>
                     Register Now (₹9)
                   </Button>
@@ -210,7 +213,7 @@ export default function SynergyLinkApp() {
                 <div className="flex justify-between items-end">
                   <div>
                     <h1 className="text-4xl font-extrabold tracking-tighter">Hi, {activeUser.name.split(' ')[0]}</h1>
-                    <p className="text-muted-foreground font-medium mt-1">Ready to scale your influence?</p>
+                    <p className="text-muted-foreground font-medium mt-1">TrendCollab is securing your active syncs.</p>
                   </div>
                   <Button size="lg" className="rounded-xl h-12 font-bold px-6 shadow-lg shadow-primary/20 hover-lift transition-all">
                     <Plus className="w-5 h-5 mr-2" />
@@ -220,9 +223,9 @@ export default function SynergyLinkApp() {
 
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
                   {[
-                    { label: 'Active Deals', value: '12', trend: '+2 this week', icon: Zap, color: 'text-primary' },
-                    { label: 'Total Reach', value: '2.8M', trend: 'Growing 15%', icon: TrendingUp, color: 'text-accent' },
-                    { label: 'Engagement', value: '9.2%', trend: 'Top 5%', icon: Sparkles, color: 'text-orange-500' }
+                    { label: 'Sync Escrow', value: '₹1.2L', trend: 'Held Securely', icon: Lock, color: 'text-primary' },
+                    { label: 'Safety Rating', value: '99%', trend: 'Elite Status', icon: ShieldCheck, color: 'text-green-500' },
+                    { label: 'Sync Success', value: '100%', trend: 'Top 1% Tier', icon: Sparkles, color: 'text-orange-500' }
                   ].map((stat, i) => (
                     <Card key={i} className="border-none profile-card-shadow rounded-3xl hover-lift bg-white">
                       <CardHeader className="pb-2">
@@ -241,10 +244,27 @@ export default function SynergyLinkApp() {
                   ))}
                 </div>
 
+                {/* Middleman Assurance Card */}
+                <Card className="rounded-3xl border-none profile-card-shadow bg-primary text-white p-8 relative overflow-hidden">
+                   <div className="absolute top-0 right-0 w-64 h-64 bg-white/10 rounded-full blur-3xl -mr-20 -mt-20"></div>
+                   <div className="flex flex-col md:flex-row gap-8 items-center relative z-10">
+                      <div className="p-4 bg-white/20 rounded-2xl backdrop-blur-md">
+                        <ShieldCheck className="w-12 h-12" />
+                      </div>
+                      <div className="space-y-2 flex-1">
+                        <h3 className="text-2xl font-extrabold">TrendCollab Middleman Protection</h3>
+                        <p className="text-white/80 text-sm font-medium max-w-xl">
+                          Your payments are held in our secure escrow. Funds are only released when both parties confirm milestone completion. Our AI monitors content for brand safety violations in real-time.
+                        </p>
+                      </div>
+                      <Button variant="secondary" className="font-bold px-8 h-12 rounded-xl">Learn More</Button>
+                   </div>
+                </Card>
+
                 <div className="grid grid-cols-1 xl:grid-cols-2 gap-8">
                   <Card className="rounded-3xl border-none profile-card-shadow overflow-hidden bg-white">
                     <CardHeader>
-                      <CardTitle className="text-lg font-extrabold tracking-tight">Growth Analytics</CardTitle>
+                      <CardTitle className="text-lg font-extrabold tracking-tight">Sync Performance</CardTitle>
                     </CardHeader>
                     <CardContent className="h-[280px]">
                       <PartnershipChart partnerships={MOCK_PARTNERSHIPS} />
@@ -253,8 +273,8 @@ export default function SynergyLinkApp() {
 
                   <Card className="rounded-3xl border-none profile-card-shadow bg-white overflow-hidden">
                     <CardHeader className="flex flex-row items-center justify-between px-8 py-6">
-                      <CardTitle className="text-lg font-extrabold tracking-tight">Active Syncs</CardTitle>
-                      <Button variant="ghost" size="sm" className="text-primary font-bold text-xs">View All</Button>
+                      <CardTitle className="text-lg font-extrabold tracking-tight">Protected Syncs</CardTitle>
+                      <Button variant="ghost" size="sm" className="text-primary font-bold text-xs">Manage Escrow</Button>
                     </CardHeader>
                     <CardContent className="px-0 pt-0">
                       <div className="divide-y divide-border/40">
@@ -267,7 +287,12 @@ export default function SynergyLinkApp() {
                               </Avatar>
                               <div>
                                 <p className="font-bold text-sm text-foreground">{activeUser.type === 'brand' ? p.influencerName : p.brandName}</p>
-                                <p className="text-[11px] text-muted-foreground font-medium mt-0.5">{p.campaignName}</p>
+                                <div className="flex items-center gap-2 mt-0.5">
+                                  <Badge className="text-[8px] bg-blue-500/10 text-blue-600 border-none font-bold px-1.5 h-4 flex items-center gap-1">
+                                    <Lock className="w-2 h-2" /> Escrow {p.escrowStatus}
+                                  </Badge>
+                                  <p className="text-[10px] text-muted-foreground font-semibold">₹{(p.contractValue/1000).toFixed(1)}K</p>
+                                </div>
                               </div>
                             </div>
                             <Badge className="capitalize text-[9px] px-2.5 py-0.5 border-none font-bold bg-primary/10 text-primary">{p.status}</Badge>
@@ -303,7 +328,7 @@ export default function SynergyLinkApp() {
 
                     <div className="px-8 md:px-12 pb-10">
                        <div className="flex flex-col lg:flex-row gap-8 items-start">
-                          {/* Avatar Group - Clean negative margin layout */}
+                          {/* Avatar Group */}
                           <div className="-mt-16 md:-mt-24 flex-shrink-0 z-10">
                              <div className="inline-block p-2 bg-white rounded-[2.5rem] shadow-2xl">
                                 <Avatar className="h-32 w-32 md:h-48 md:w-48 rounded-[2rem] border-4 border-white">
@@ -326,14 +351,14 @@ export default function SynergyLinkApp() {
                                         {activeUser.type}
                                       </Badge>
                                       <span className="text-muted-foreground text-xs font-semibold flex items-center gap-1.5">
-                                        <Globe className="w-3.5 h-3.5" /> TrendCollab Verified
+                                        <ShieldCheck className="w-3.5 h-3.5 text-green-500" /> TrendCollab Verified (Safety Score: {activeUser.safetyScore}%)
                                       </span>
                                    </div>
                                 </div>
 
                                 <div className="flex items-center gap-3">
                                    <Button className="h-12 px-10 rounded-xl font-extrabold shadow-xl shadow-primary/20 bg-primary hover:bg-primary/90 transition-all transform hover:scale-105 active:scale-95">
-                                      Connect
+                                      Connect (Safe Sync)
                                    </Button>
                                    <Button variant="outline" className="h-12 px-5 rounded-xl border-2 font-bold hover:bg-muted/50 transition-colors">
                                       <Mail className="w-5 h-5" />
@@ -355,8 +380,8 @@ export default function SynergyLinkApp() {
                                    <p className="text-[10px] uppercase font-bold text-muted-foreground tracking-widest">Engagement</p>
                                 </div>
                                 <div className="space-y-1">
-                                   <p className="text-2xl font-extrabold tracking-tight">24</p>
-                                   <p className="text-[10px] uppercase font-bold text-muted-foreground tracking-widest">Syncs Done</p>
+                                   <p className="text-2xl font-extrabold tracking-tight text-green-600">Secure</p>
+                                   <p className="text-[10px] uppercase font-bold text-muted-foreground tracking-widest">Sync Protection</p>
                                 </div>
                                 <div className="space-y-1">
                                    <p className="text-2xl font-extrabold tracking-tight text-primary">₹9 Tier</p>
@@ -370,6 +395,39 @@ export default function SynergyLinkApp() {
 
                  <div className="grid grid-cols-1 lg:grid-cols-3 gap-10">
                     <div className="space-y-8">
+                       {/* Brand Safety Card */}
+                       <Card className="border-none profile-card-shadow rounded-[2rem] p-8 space-y-6 bg-white relative overflow-hidden">
+                          <div className="absolute top-0 right-0 p-4 opacity-5">
+                            <ShieldAlert className="w-24 h-24 text-primary" />
+                          </div>
+                          <h3 className="text-lg font-extrabold flex items-center gap-2 relative z-10">
+                             <ShieldCheck className="w-5 h-5 text-green-500" />
+                             Middleman Trust
+                          </h3>
+                          <div className="space-y-4 relative z-10">
+                             <div className="space-y-2">
+                                <div className="flex justify-between items-center">
+                                   <span className="text-[10px] font-extrabold text-muted-foreground uppercase tracking-widest">Safety Score</span>
+                                   <span className="text-xs font-bold text-primary">{activeUser.safetyScore}%</span>
+                                </div>
+                                <div className="h-2 bg-muted rounded-full overflow-hidden">
+                                   <div 
+                                     className="h-full bg-primary transition-all duration-1000" 
+                                     style={{ width: `${activeUser.safetyScore}%` }}
+                                   ></div>
+                                </div>
+                             </div>
+                             <div className="p-4 rounded-2xl bg-primary/5 border border-primary/10">
+                                <p className="text-[10px] font-bold text-primary flex items-center gap-1.5">
+                                   <Lock className="w-3 h-3" /> SECURE SYNC ENABLED
+                                </p>
+                                <p className="text-[11px] text-muted-foreground mt-2 font-medium">
+                                   All transactions for this profile are processed via TrendCollab Escrow for 100% financial security.
+                                </p>
+                             </div>
+                          </div>
+                       </Card>
+
                        <Card className="border-none profile-card-shadow rounded-[2rem] p-8 space-y-6 bg-white">
                           <h3 className="text-lg font-extrabold flex items-center gap-2">
                              <Heart className="w-5 h-5 text-primary" />
@@ -386,38 +444,6 @@ export default function SynergyLinkApp() {
                                    ))}
                                 </div>
                              </div>
-                             <div className="space-y-3">
-                                <p className="text-[10px] font-extrabold text-muted-foreground uppercase tracking-widest">Mission Alignment</p>
-                                <div className="flex flex-wrap gap-2">
-                                   {activeUser.interests?.map((item, idx) => (
-                                      <Badge key={idx} variant="outline" className="border-primary/20 text-primary font-bold text-[10px] py-1.5 px-3">
-                                         {item}
-                                      </Badge>
-                                   ))}
-                                </div>
-                             </div>
-                          </div>
-                       </Card>
-
-                       <Card className="border-none profile-card-shadow rounded-[2rem] p-8 space-y-4 bg-white relative overflow-hidden">
-                          <div className="absolute top-0 right-0 p-4 opacity-5">
-                            <ShieldCheck className="w-24 h-24 text-primary" />
-                          </div>
-                          <h3 className="text-lg font-extrabold relative z-10">Sync Intelligence</h3>
-                          <div className="space-y-1 relative z-10">
-                             {[
-                               { label: 'Market Region', value: 'India / Global', icon: Globe },
-                               { label: 'Safety Score', value: '99%', icon: ShieldCheck },
-                               { label: 'Sync Fee', value: '₹9 / Year', icon: Zap }
-                             ].map((spec, i) => (
-                               <div key={i} className="flex justify-between items-center py-4 border-b border-border/40 last:border-none">
-                                  <div className="flex items-center gap-3 text-muted-foreground">
-                                     <spec.icon className="w-4 h-4" />
-                                     <span className="text-xs font-bold">{spec.label}</span>
-                                  </div>
-                                  <span className="font-extrabold text-xs">{spec.value}</span>
-                               </div>
-                             ))}
                           </div>
                        </Card>
                     </div>
@@ -426,7 +452,7 @@ export default function SynergyLinkApp() {
                        <Card className="border-none profile-card-shadow rounded-[2rem] overflow-hidden bg-white">
                           <Tabs defaultValue="overview" className="w-full">
                              <TabsList className="w-full justify-start rounded-none border-b border-border/40 bg-transparent h-16 px-8 gap-10">
-                                {['overview', 'portfolio', 'analytics'].map((tab) => (
+                                {['overview', 'portfolio', 'payments'].map((tab) => (
                                   <TabsTrigger 
                                     key={tab}
                                     value={tab} 
@@ -444,49 +470,37 @@ export default function SynergyLinkApp() {
                                       {activeUser.description}
                                    </p>
                                 </div>
-
-                                <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-                                   <div className="p-8 rounded-3xl bg-muted/40 space-y-4 border border-border/20">
-                                      <p className="text-[10px] font-extrabold text-primary uppercase tracking-widest">Audience Context</p>
-                                      <p className="text-lg font-extrabold leading-tight">
-                                         {activeUser.type === 'brand' 
-                                          ? (activeUser as BrandProfile).targetAudience 
-                                          : (activeUser as InfluencerProfile).audienceDemographics}
-                                      </p>
-                                   </div>
-                                   <div className="p-8 rounded-3xl bg-primary/5 space-y-4 border border-primary/10">
-                                      <p className="text-[10px] font-extrabold text-primary uppercase tracking-widest">Platform Reach</p>
-                                      <div className="flex flex-wrap gap-2">
-                                         {(activeUser as any).socialMediaPlatforms?.map((p: string) => (
-                                            <Badge key={p} className="bg-white text-primary border-none shadow-sm px-4 py-1.5 font-bold">{p}</Badge>
-                                         )) || <Badge className="bg-white text-primary border-none shadow-sm px-4 py-1.5 font-bold">Web Native</Badge>}
-                                      </div>
-                                   </div>
-                                </div>
                              </TabsContent>
 
-                             <TabsContent value="portfolio" className="p-10 space-y-8 focus-visible:ring-0">
-                                <div className="flex justify-between items-center mb-4">
-                                   <div>
-                                      <h3 className="text-2xl font-extrabold tracking-tight">Creative Impact</h3>
-                                      <p className="text-muted-foreground text-sm font-medium">Selected high-conversion syncs.</p>
+                             <TabsContent value="payments" className="p-10 space-y-8 focus-visible:ring-0">
+                                <div className="space-y-6">
+                                   <div className="flex justify-between items-center">
+                                      <h3 className="text-2xl font-extrabold tracking-tight">Financial Trust</h3>
+                                      <Badge className="bg-green-500/10 text-green-600 border-none font-bold">TrendCollab Escrow Active</Badge>
                                    </div>
-                                   <Button className="rounded-xl font-bold gap-2 shadow-lg shadow-primary/10 transition-all hover:scale-105 active:scale-95">
-                                      <Plus className="w-4 h-4" /> Add Achievement
-                                   </Button>
-                                </div>
-
-                                <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-                                   {activeUser.portfolio?.map((item) => (
-                                      <div key={item.id} className="group relative rounded-3xl overflow-hidden aspect-[4/3] shadow-md cursor-pointer">
-                                         <img src={item.imageUrl} alt={item.title} className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" />
-                                         <div className="absolute inset-0 bg-gradient-to-t from-black/95 via-black/30 to-transparent opacity-0 group-hover:opacity-100 transition-all duration-300 flex flex-col justify-end p-8">
-                                            <h4 className="text-white font-extrabold text-xl mb-1">{item.title}</h4>
-                                            <p className="text-white/70 text-[11px] font-medium mb-4 line-clamp-2">{item.description}</p>
-                                            <Button size="sm" className="w-fit bg-white text-primary hover:bg-white/90 font-extrabold rounded-lg">View Sync Details</Button>
-                                         </div>
+                                   <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+                                      <div className="p-6 rounded-2xl bg-muted/40 space-y-2">
+                                         <p className="text-[10px] font-bold text-muted-foreground uppercase">Funds in Escrow</p>
+                                         <p className="text-2xl font-extrabold">₹45,000</p>
                                       </div>
-                                   ))}
+                                      <div className="p-6 rounded-2xl bg-muted/40 space-y-2">
+                                         <p className="text-[10px] font-bold text-muted-foreground uppercase">Released Funds</p>
+                                         <p className="text-2xl font-extrabold">₹2.8L</p>
+                                      </div>
+                                      <div className="p-6 rounded-2xl bg-muted/40 space-y-2">
+                                         <p className="text-[10px] font-bold text-muted-foreground uppercase">Dispute Rate</p>
+                                         <p className="text-2xl font-extrabold text-green-600">0.0%</p>
+                                      </div>
+                                   </div>
+                                   <div className="p-6 rounded-2xl bg-primary/5 border border-primary/10 flex items-start gap-4">
+                                      <Wallet className="w-6 h-6 text-primary shrink-0 mt-1" />
+                                      <div>
+                                         <p className="font-bold text-sm">Escrow-Only Policy</p>
+                                         <p className="text-xs text-muted-foreground font-medium mt-1">
+                                            As a TrendCollab verified member, this user exclusively uses our secure middleman system. Direct payments are disabled for your protection.
+                                         </p>
+                                      </div>
+                                   </div>
                                 </div>
                              </TabsContent>
                           </Tabs>
@@ -501,14 +515,18 @@ export default function SynergyLinkApp() {
                 <div className="flex justify-between items-end">
                   <div>
                     <h1 className="text-4xl font-extrabold tracking-tighter">Market Ecosystem</h1>
-                    <p className="text-muted-foreground font-medium mt-1">Discover TrendCollab verified partners.</p>
+                    <p className="text-muted-foreground font-medium mt-1">Discover TrendCollab verified and protected partners.</p>
                   </div>
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
                   {(activeUser.type === 'brand' ? MOCK_INFLUENCERS : MOCK_BRANDS).map((profile) => (
                     <Card key={profile.id} className="group cursor-pointer rounded-[2.5rem] border-none profile-card-shadow bg-white overflow-hidden hover-lift transition-all">
-                      <div className="h-28 bg-gradient-to-br from-primary/10 to-accent/10 group-hover:from-primary/20 group-hover:to-accent/20 transition-all duration-500"></div>
+                      <div className="h-28 bg-gradient-to-br from-primary/10 to-accent/10 group-hover:from-primary/20 group-hover:to-accent/20 transition-all duration-500 p-6 flex justify-end">
+                         <Badge className="bg-white/90 text-primary border-none text-[9px] font-bold h-6 backdrop-blur-md">
+                           Safety: {profile.safetyScore}%
+                         </Badge>
+                      </div>
                       <CardContent className="px-8 pb-8 -mt-12">
                         <Avatar className="h-20 w-20 border-4 border-white shadow-xl rounded-2xl mb-4 group-hover:scale-105 transition-transform">
                           <AvatarImage src={(profile as any).logo || (profile as any).avatar} className="object-cover" />
@@ -523,15 +541,8 @@ export default function SynergyLinkApp() {
                             <p className="text-[10px] uppercase font-extrabold text-muted-foreground tracking-widest">{profile.type}</p>
                           </div>
                           <p className="text-xs text-muted-foreground font-medium line-clamp-2 leading-relaxed">{profile.description}</p>
-                          <div className="flex flex-wrap gap-2 pt-2">
-                             {(profile.type === 'brand' ? (profile as BrandProfile).campaignInterests : (profile as InfluencerProfile).niche).slice(0, 2).map((tag, idx) => (
-                                <Badge key={idx} variant="secondary" className="bg-primary/5 text-primary border-none text-[9px] font-bold px-2 py-0.5">
-                                  {tag}
-                                </Badge>
-                             ))}
-                          </div>
                           <Button className="w-full rounded-xl font-bold h-11 bg-muted text-foreground hover:bg-primary hover:text-white border-none shadow-none mt-4 transition-all">
-                             Connect (Free)
+                             Safe Connect (Free)
                           </Button>
                         </div>
                       </CardContent>
@@ -549,14 +560,14 @@ export default function SynergyLinkApp() {
                         <Sparkles className="w-5 h-5" />
                         <span className="text-[11px] font-extrabold uppercase tracking-widest text-white/80">TrendCollab AI Sync</span>
                       </div>
-                      <h1 className="text-4xl md:text-5xl font-extrabold tracking-tighter leading-none">Find Your Ideal<br/>Sync Partner</h1>
-                      <p className="text-white/80 max-w-md font-medium text-lg">AI-powered analysis of engagement metrics, audience demographics, and brand synergy.</p>
+                      <h1 className="text-4xl md:text-5xl font-extrabold tracking-tighter leading-none">AI-Vetted<br/>Sync Partners</h1>
+                      <p className="text-white/80 max-w-md font-medium text-lg">Every match is automatically audited for content safety, audience authenticity, and professional reliability.</p>
                       <Button 
                         onClick={runAIRecommendation} 
                         disabled={loadingAI}
                         className="bg-white text-primary hover:bg-white/90 font-extrabold rounded-xl h-14 px-10 shadow-2xl shadow-black/10 text-base transition-all transform hover:scale-105 active:scale-95"
                       >
-                        {loadingAI ? 'Scanning Ecosystem...' : 'Generate New Matches'}
+                        {loadingAI ? 'Scanning Ecosystem...' : 'Scan for Safe Matches'}
                       </Button>
                    </div>
                    <div className="absolute top-0 right-0 w-1/2 h-full bg-white/5 skew-x-12 transform translate-x-20"></div>
@@ -573,9 +584,9 @@ export default function SynergyLinkApp() {
                                      (activeUser.type === 'brand' ? MOCK_INFLUENCERS : MOCK_BRANDS)[0];
                       return (
                         <Card key={idx} className="rounded-[2rem] border-none profile-card-shadow p-8 bg-white hover-lift relative group overflow-hidden">
-                           <div className="absolute -top-10 -right-10 w-32 h-32 bg-primary/5 rounded-full transition-all group-hover:scale-150"></div>
-                           <div className="absolute top-8 right-8 text-primary/20 group-hover:text-primary transition-colors">
-                              <Sparkles className="w-8 h-8" />
+                           <div className="absolute top-8 right-8 flex items-center gap-2">
+                              <Badge className="bg-green-500/10 text-green-600 border-none font-bold">98% Synergy</Badge>
+                              <Badge className="bg-primary/10 text-primary border-none font-bold"><ShieldCheck className="w-3 h-3 mr-1" /> Vetted</Badge>
                            </div>
                            <div className="space-y-6 relative z-10">
                               <div className="flex items-center gap-5">
@@ -585,7 +596,7 @@ export default function SynergyLinkApp() {
                                 </Avatar>
                                 <div>
                                   <h3 className="font-extrabold text-xl leading-none">{suggestion.partnerName}</h3>
-                                  <Badge className="mt-2 text-[10px] uppercase border-none bg-green-500/10 text-green-600 font-extrabold tracking-widest">98% Synergy Score</Badge>
+                                  <p className="text-[10px] text-muted-foreground mt-1 font-bold uppercase">TrendCollab Secured Partner</p>
                                 </div>
                               </div>
                               <div className="bg-muted/40 p-5 rounded-2xl text-sm text-muted-foreground font-medium italic border-l-4 border-primary/20 leading-relaxed">
@@ -593,7 +604,7 @@ export default function SynergyLinkApp() {
                               </div>
                               <div className="flex gap-3">
                                 <Button className="flex-1 h-12 rounded-xl font-extrabold shadow-lg shadow-primary/10 bg-primary hover:bg-primary/90">Request Sync</Button>
-                                <Button variant="outline" className="flex-1 h-12 rounded-xl font-bold border-2 hover:bg-muted/50">Details</Button>
+                                <Button variant="outline" className="flex-1 h-12 rounded-xl font-bold border-2 hover:bg-muted/50">Safety Report</Button>
                               </div>
                            </div>
                         </Card>
