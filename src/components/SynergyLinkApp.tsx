@@ -5,12 +5,9 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { Input } from "@/components/ui/input";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
-import { Textarea } from "@/components/ui/textarea";
 import { 
   LayoutDashboard, 
-  Users, 
   MessageSquare, 
   Sparkles, 
   UserCircle, 
@@ -22,19 +19,17 @@ import {
   Globe, 
   Heart, 
   Camera,
-  Star,
-  ExternalLink,
-  MessageCircle,
-  BarChart3,
   CheckCircle2,
   TrendingUp,
   Zap,
   ShieldCheck,
   MousePointer2,
-  Mail
+  Mail,
+  Users,
+  MoreHorizontal
 } from "lucide-react";
 import { MOCK_BRANDS, MOCK_INFLUENCERS, MOCK_PARTNERSHIPS, MOCK_MESSAGES } from '@/lib/mock-data';
-import { UserProfile, Partnership, Message, BrandProfile, InfluencerProfile, PortfolioItem } from '@/lib/types';
+import { UserProfile, BrandProfile, InfluencerProfile } from '@/lib/types';
 import { PartnershipChart } from './dashboard/PartnershipChart';
 import { aiOpportunityMatching } from '@/ai/flows/ai-opportunity-matching';
 import { useToast } from '@/hooks/use-toast';
@@ -52,8 +47,8 @@ export default function SynergyLinkApp() {
     const newUser = activeUser.type === 'brand' ? MOCK_INFLUENCERS[0] : MOCK_BRANDS[0];
     setActiveUser(newUser);
     toast({
-      title: "Role Switched",
-      description: `Viewing as ${newUser.type === 'influencer' ? 'Influencer' : 'Brand'}`
+      title: "Identity Switched",
+      description: `Viewing as ${newUser.type === 'influencer' ? 'Alex Rivers' : 'EcoWear'}`
     });
   };
 
@@ -70,7 +65,7 @@ export default function SynergyLinkApp() {
       toast({
         variant: "destructive",
         title: "AI Analysis Error",
-        description: "The matching engine is currently recalibrating. Please try again."
+        description: "Matching engine recalibrating. Try again shortly."
       });
     } finally {
       setLoadingAI(false);
@@ -83,54 +78,34 @@ export default function SynergyLinkApp() {
     }
   }, [activeTab, activeUser]);
 
-  const handleUploadWork = () => {
-    toast({
-      title: "Upload Initiated",
-      description: "Select assets for your professional portfolio."
-    });
-  };
-
-  const handleConnect = (name: string) => {
-    toast({
-      title: "Connection Request Sent",
-      description: `Your profile has been shared with ${name}.`
-    });
-  };
-
   return (
-    <div className="min-h-screen bg-background flex flex-col font-body">
+    <div className="min-h-screen bg-[#F8FAFC] flex flex-col font-body">
       {/* Header */}
-      <header className="sticky top-0 z-50 bg-white/80 backdrop-blur-md border-b px-4 py-3 sm:px-8 flex items-center justify-between shadow-sm">
-        <div className="flex items-center gap-3">
-          <div className="w-10 h-10 bg-primary rounded-xl flex items-center justify-center text-white font-bold shadow-lg shadow-primary/20 transform hover:rotate-6 transition-transform cursor-pointer">
-            <Zap className="w-6 h-6 fill-white" />
+      <header className="glass-header sticky top-0 z-50 px-6 py-4 flex items-center justify-between">
+        <div className="flex items-center gap-2">
+          <div className="w-8 h-8 bg-primary rounded-lg flex items-center justify-center text-white shadow-lg shadow-primary/20">
+            <Zap className="w-5 h-5 fill-white" />
           </div>
-          <span className="font-bold text-xl text-foreground tracking-tight hidden sm:block">SynergyLink</span>
+          <span className="font-extrabold text-xl tracking-tighter text-foreground">trendcollab</span>
         </div>
 
-        <div className="flex items-center gap-4 sm:gap-6">
-          <div className="hidden lg:flex bg-muted/50 rounded-xl px-4 py-2 items-center gap-2 border border-border/50 focus-within:ring-2 ring-primary/20 transition-all">
+        <div className="flex items-center gap-6">
+          <div className="hidden md:flex bg-muted/60 rounded-full px-4 py-2 items-center gap-2 border border-border/40 w-64">
             <Search className="w-4 h-4 text-muted-foreground" />
             <input 
               type="text" 
-              placeholder="Search ecosystem..." 
-              className="bg-transparent border-none focus:outline-none text-sm w-48"
+              placeholder="Search creators & brands..." 
+              className="bg-transparent border-none focus:outline-none text-xs w-full"
             />
           </div>
           
-          <Button variant="ghost" size="icon" className="relative hover:bg-primary/5">
-            <Bell className="w-5 h-5 text-muted-foreground" />
-            <span className="absolute top-2 right-2 w-2 h-2 bg-accent rounded-full border-2 border-white"></span>
-          </Button>
-
-          <div className="h-8 w-[1px] bg-border mx-2 hidden sm:block"></div>
-
-          <div className="flex items-center gap-3 group cursor-pointer" onClick={() => setActiveTab('profile')}>
-            <div className="text-right hidden sm:block">
-              <p className="text-sm font-bold group-hover:text-primary transition-colors">{activeUser.name}</p>
-              <Badge variant="outline" className="text-[10px] uppercase h-4 font-bold tracking-wider">{activeUser.type}</Badge>
-            </div>
-            <Avatar className="h-9 w-9 border-2 border-primary/10">
+          <div className="flex items-center gap-3">
+            <Button variant="ghost" size="icon" className="text-muted-foreground relative">
+              <Bell className="w-5 h-5" />
+              <span className="absolute top-2 right-2 w-2 h-2 bg-red-500 rounded-full border-2 border-white"></span>
+            </Button>
+            <div className="h-6 w-[1px] bg-border/60 mx-1"></div>
+            <Avatar className="h-8 w-8 border-2 border-primary/10 cursor-pointer" onClick={() => setActiveTab('profile')}>
               <AvatarImage src={activeUser.type === 'brand' ? (activeUser as BrandProfile).logo : (activeUser as InfluencerProfile).avatar} />
               <AvatarFallback>{activeUser.name[0]}</AvatarFallback>
             </Avatar>
@@ -138,71 +113,61 @@ export default function SynergyLinkApp() {
         </div>
       </header>
 
-      <main className="flex-1 flex flex-col md:flex-row max-w-[1400px] mx-auto w-full p-4 sm:p-6 lg:p-8 gap-8">
-        {/* Sidebar Navigation */}
-        <aside className="w-full md:w-64 flex flex-col gap-4">
-          <nav className="flex flex-row md:flex-col overflow-x-auto md:overflow-visible gap-2 p-1">
+      <main className="flex-1 flex flex-col md:flex-row max-w-[1440px] mx-auto w-full p-6 md:p-8 gap-10">
+        {/* Navigation */}
+        <aside className="w-full md:w-64 flex flex-col gap-8">
+          <nav className="flex flex-row md:flex-col overflow-x-auto md:overflow-visible gap-2">
             {[
-              { id: 'dashboard', label: 'Dashboard', icon: LayoutDashboard },
-              { id: 'discover', label: 'Discover', icon: MousePointer2 },
-              { id: 'matching', label: 'AI Matchmaking', icon: Sparkles },
-              { id: 'messages', label: 'Messages', icon: MessageSquare },
-              { id: 'profile', label: 'My Profile', icon: UserCircle },
+              { id: 'dashboard', label: 'Overview', icon: LayoutDashboard },
+              { id: 'discover', label: 'Ecosystem', icon: MousePointer2 },
+              { id: 'matching', label: 'Smart Match', icon: Sparkles },
+              { id: 'messages', label: 'Chat', icon: MessageSquare },
+              { id: 'profile', label: 'My Presence', icon: UserCircle },
             ].map((item) => (
               <Button
                 key={item.id}
                 variant={activeTab === item.id ? 'default' : 'ghost'}
                 className={cn(
-                  "justify-start gap-4 h-12 px-5 rounded-xl transition-all",
-                  activeTab === item.id 
-                    ? 'shadow-lg shadow-primary/20' 
-                    : 'hover:bg-primary/5'
+                  "justify-start gap-4 h-11 px-4 rounded-xl font-semibold",
+                  activeTab === item.id ? 'shadow-md shadow-primary/10' : 'text-muted-foreground hover:bg-primary/5'
                 )}
                 onClick={() => setActiveTab(item.id)}
               >
-                <item.icon className={cn("w-5 h-5", activeTab === item.id ? 'text-white' : 'text-primary')} />
-                <span className="font-bold whitespace-nowrap">{item.label}</span>
+                <item.icon className="w-4 h-4" />
+                <span className="text-sm">{item.label}</span>
               </Button>
             ))}
           </nav>
           
-          <div className="mt-auto pt-8 border-t border-border hidden md:flex flex-col gap-6">
-             <Card className="border-none bg-muted/30 p-4 rounded-2xl">
-               <div className="flex flex-col gap-3">
-                  <div className="flex items-center justify-between">
-                    <p className="text-[10px] font-black text-primary uppercase tracking-widest">Workspace</p>
-                    <ShieldCheck className="w-4 h-4 text-primary" />
-                  </div>
-                  <h4 className="font-bold text-sm">Pro Membership</h4>
-                  <Button 
-                    variant="outline" 
-                    size="sm" 
-                    className="w-full bg-white border-primary/20 hover:bg-primary/10 rounded-xl font-bold"
-                    onClick={toggleUserRole}
-                  >
-                    Switch Role
+          <div className="mt-auto hidden md:flex flex-col gap-4">
+             <Card className="bg-gradient-to-br from-primary/10 to-accent/5 border-none p-5 rounded-2xl">
+               <div className="space-y-3">
+                  <h4 className="font-extrabold text-sm">Professional Tier</h4>
+                  <p className="text-[11px] text-muted-foreground font-medium">Elevate your reach with advanced analytics.</p>
+                  <Button size="sm" className="w-full rounded-lg font-bold text-[11px]" onClick={toggleUserRole}>
+                    Switch Identity
                   </Button>
                </div>
              </Card>
-             <Button variant="ghost" className="justify-start gap-4 text-muted-foreground hover:bg-destructive/5 hover:text-destructive rounded-xl">
-                <LogOut className="w-5 h-5" />
-                <span className="font-bold">Sign Out</span>
+             <Button variant="ghost" className="justify-start gap-4 text-muted-foreground hover:text-destructive rounded-xl h-11">
+                <LogOut className="w-4 h-4" />
+                <span className="text-sm font-semibold">Log Out</span>
              </Button>
           </div>
         </aside>
 
-        {/* Content Area */}
+        {/* Workspace */}
         <div className="flex-1 min-w-0">
           <div className="animate-fade-up space-y-8">
             
             {activeTab === 'dashboard' && (
               <div className="space-y-8">
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-6">
+                <div className="flex justify-between items-end">
                   <div>
-                    <h1 className="text-3xl font-black tracking-tight text-foreground">Welcome back, {activeUser.name.split(' ')[0]}</h1>
-                    <p className="text-muted-foreground font-medium">Your ecosystem is thriving today.</p>
+                    <h1 className="text-4xl font-extrabold tracking-tighter">Hi, {activeUser.name.split(' ')[0]}</h1>
+                    <p className="text-muted-foreground font-medium mt-1">Here's your trend pulse for today.</p>
                   </div>
-                  <Button size="lg" className="rounded-xl h-12 font-bold shadow-xl shadow-primary/20">
+                  <Button size="lg" className="rounded-xl h-12 font-bold px-6 shadow-lg shadow-primary/20">
                     <Plus className="w-5 h-5 mr-2" />
                     New Campaign
                   </Button>
@@ -210,55 +175,57 @@ export default function SynergyLinkApp() {
 
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
                   {[
-                    { label: 'Partnerships', value: '14', trend: '+3', icon: Users, color: 'text-primary' },
-                    { label: 'Total Reach', value: '2.4M', trend: '+12%', icon: TrendingUp, color: 'text-accent' },
-                    { label: 'Avg. ROI', value: '4.8x', trend: 'Optimal', icon: Zap, color: 'text-orange-500' }
+                    { label: 'Active Deals', value: '12', trend: '+2 this week', icon: Zap, color: 'text-primary' },
+                    { label: 'Total Reach', value: '2.8M', trend: 'Growing 15%', icon: TrendingUp, color: 'text-accent' },
+                    { label: 'Audience Eng.', value: '9.2%', trend: 'Top 5%', icon: Sparkles, color: 'text-orange-500' }
                   ].map((stat, i) => (
-                    <Card key={i} className="border-none shadow-sm rounded-2xl hover:shadow-md transition-all">
+                    <Card key={i} className="border-none profile-card-shadow rounded-3xl hover-lift">
                       <CardHeader className="pb-2">
                         <div className="flex items-center justify-between">
-                          <CardDescription className="font-bold uppercase text-[10px] tracking-widest">{stat.label}</CardDescription>
-                          <stat.icon className={cn("w-4 h-4", stat.color)} />
+                          <CardDescription className="font-bold uppercase text-[9px] tracking-widest text-muted-foreground">{stat.label}</CardDescription>
+                          <div className={cn("p-2 rounded-lg bg-current/5", stat.color)}>
+                            <stat.icon className="w-4 h-4" />
+                          </div>
                         </div>
-                        <CardTitle className="text-3xl font-black mt-1">{stat.value}</CardTitle>
+                        <CardTitle className="text-3xl font-extrabold mt-2 tracking-tighter">{stat.value}</CardTitle>
                       </CardHeader>
                       <CardContent>
-                        <Badge variant="secondary" className="bg-primary/5 text-primary text-[10px] font-bold">{stat.trend}</Badge>
+                        <span className="text-[11px] font-bold text-primary">{stat.trend}</span>
                       </CardContent>
                     </Card>
                   ))}
                 </div>
 
                 <div className="grid grid-cols-1 xl:grid-cols-2 gap-8">
-                  <Card className="rounded-3xl border-none shadow-sm bg-white">
+                  <Card className="rounded-3xl border-none profile-card-shadow overflow-hidden bg-white">
                     <CardHeader>
-                      <CardTitle className="text-lg font-bold">Performance Analytics</CardTitle>
+                      <CardTitle className="text-lg font-extrabold tracking-tight">Ecosystem Growth</CardTitle>
                     </CardHeader>
-                    <CardContent className="h-[250px]">
+                    <CardContent className="h-[280px]">
                       <PartnershipChart partnerships={MOCK_PARTNERSHIPS} />
                     </CardContent>
                   </Card>
 
-                  <Card className="rounded-3xl border-none shadow-sm bg-white overflow-hidden">
+                  <Card className="rounded-3xl border-none profile-card-shadow bg-white overflow-hidden">
                     <CardHeader className="flex flex-row items-center justify-between">
-                      <CardTitle className="text-lg font-bold">Active Connections</CardTitle>
-                      <Button variant="ghost" size="sm" className="text-primary font-bold">View All</Button>
+                      <CardTitle className="text-lg font-extrabold tracking-tight">Pending Syncs</CardTitle>
+                      <Button variant="ghost" size="sm" className="text-primary font-bold text-xs">View Pulse</Button>
                     </CardHeader>
-                    <CardContent className="p-0">
-                      <div className="px-4 pb-4">
+                    <CardContent className="px-0 pt-0">
+                      <div className="divide-y divide-border/40">
                         {MOCK_PARTNERSHIPS.map((p) => (
-                          <div key={p.id} className="flex items-center justify-between p-3 rounded-xl hover:bg-muted/50 transition-all cursor-pointer">
-                            <div className="flex items-center gap-3">
-                              <Avatar className="h-10 w-10 rounded-lg">
+                          <div key={p.id} className="flex items-center justify-between p-5 hover:bg-muted/30 transition-all cursor-pointer">
+                            <div className="flex items-center gap-4">
+                              <Avatar className="h-11 w-11 rounded-2xl">
                                 <AvatarImage src={`https://picsum.photos/seed/${p.id}/100/100`} />
-                                <AvatarFallback>{activeUser.type === 'brand' ? p.influencerName[0] : p.brandName[0]}</AvatarFallback>
+                                <AvatarFallback>{p.influencerName[0]}</AvatarFallback>
                               </Avatar>
                               <div>
-                                <p className="font-bold text-sm">{activeUser.type === 'brand' ? p.influencerName : p.brandName}</p>
-                                <p className="text-[10px] text-muted-foreground font-medium uppercase">{p.campaignName}</p>
+                                <p className="font-bold text-sm text-foreground">{activeUser.type === 'brand' ? p.influencerName : p.brandName}</p>
+                                <p className="text-[11px] text-muted-foreground font-medium mt-0.5">{p.campaignName}</p>
                               </div>
                             </div>
-                            <Badge className="capitalize text-[10px] px-2 py-0 border-none bg-primary/10 text-primary">{p.status}</Badge>
+                            <Badge className="capitalize text-[9px] px-2.5 py-0.5 border-none font-bold bg-primary/10 text-primary">{p.status}</Badge>
                           </div>
                         ))}
                       </div>
@@ -268,50 +235,258 @@ export default function SynergyLinkApp() {
               </div>
             )}
 
+            {activeTab === 'profile' && (
+              <div className="space-y-8 animate-fade-up">
+                 {/* Profile Architecture Redesign */}
+                 <div className="bg-white border-none profile-card-shadow rounded-[2.5rem] overflow-hidden">
+                    {/* Banner Section */}
+                    <div className="h-56 md:h-72 relative">
+                       <img 
+                        src={activeUser.bannerUrl || "https://picsum.photos/seed/default/1200/400"} 
+                        alt="Profile Cover" 
+                        className="w-full h-full object-cover"
+                       />
+                       <div className="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent"></div>
+                       <Button 
+                         variant="secondary" 
+                         size="sm" 
+                         className="absolute bottom-6 right-6 bg-white/90 backdrop-blur-md rounded-xl font-bold shadow-lg"
+                       >
+                         <Camera className="w-4 h-4 mr-2" />
+                         Edit Banner
+                       </Button>
+                    </div>
+
+                    {/* Info Block - Fixed Alignment */}
+                    <div className="px-8 md:px-12 pb-10">
+                       <div className="flex flex-col lg:flex-row gap-8">
+                          {/* Avatar Group */}
+                          <div className="-mt-16 md:-mt-20 flex-shrink-0 z-10">
+                             <div className="inline-block p-1.5 bg-white rounded-[2rem] shadow-2xl">
+                                <Avatar className="h-32 w-32 md:h-44 md:w-44 rounded-[1.8rem] border-4 border-white">
+                                  <AvatarImage className="object-cover" src={(activeUser as any).logo || (activeUser as any).avatar} />
+                                  <AvatarFallback className="text-4xl font-extrabold bg-muted text-muted-foreground">{activeUser.name[0]}</AvatarFallback>
+                                </Avatar>
+                             </div>
+                          </div>
+
+                          {/* Identity & Metrics Row */}
+                          <div className="flex-1 pt-4 lg:pt-8 flex flex-col gap-6">
+                             {/* Header Line */}
+                             <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
+                                <div className="space-y-2">
+                                   <div className="flex items-center gap-3">
+                                      <h2 className="text-3xl md:text-4xl font-extrabold tracking-tighter text-foreground">{activeUser.name}</h2>
+                                      <CheckCircle2 className="w-6 h-6 text-primary" />
+                                   </div>
+                                   <div className="flex items-center gap-2">
+                                      <Badge className="bg-primary/10 text-primary border-none text-[10px] font-bold uppercase tracking-widest px-3 py-1">
+                                        {activeUser.type}
+                                      </Badge>
+                                      <span className="text-muted-foreground text-xs font-semibold flex items-center gap-1.5">
+                                        <Globe className="w-3.5 h-3.5" /> TrendCollab Verified
+                                      </span>
+                                   </div>
+                                </div>
+
+                                {/* Main Actions - Highly Visible */}
+                                <div className="flex items-center gap-3">
+                                   <Button className="h-12 px-8 rounded-xl font-extrabold shadow-xl shadow-primary/20 bg-primary hover:bg-primary/90 transition-all">
+                                      Connect
+                                   </Button>
+                                   <Button variant="outline" className="h-12 px-5 rounded-xl border-2 font-bold">
+                                      <Mail className="w-5 h-5" />
+                                   </Button>
+                                   <Button variant="ghost" size="icon" className="h-12 w-12 rounded-xl text-muted-foreground">
+                                      <MoreHorizontal className="w-6 h-6" />
+                                   </Button>
+                                </div>
+                             </div>
+
+                             {/* Stats Grid */}
+                             <div className="grid grid-cols-2 sm:grid-cols-4 gap-6 py-4 border-y border-border/40">
+                                <div>
+                                   <p className="text-2xl font-extrabold tracking-tight">{activeUser.followers || "1.2M"}</p>
+                                   <p className="text-[10px] uppercase font-bold text-muted-foreground tracking-widest">Followers</p>
+                                </div>
+                                <div>
+                                   <p className="text-2xl font-extrabold tracking-tight">{activeUser.engagementRate || "8.4%"}</p>
+                                   <p className="text-[10px] uppercase font-bold text-muted-foreground tracking-widest">Engagement</p>
+                                </div>
+                                <div>
+                                   <p className="text-2xl font-extrabold tracking-tight">24</p>
+                                   <p className="text-[10px] uppercase font-bold text-muted-foreground tracking-widest">Collaborations</p>
+                                </div>
+                                <div>
+                                   <p className="text-2xl font-extrabold tracking-tight">Tier 1</p>
+                                   <p className="text-[10px] uppercase font-bold text-muted-foreground tracking-widest">Creator Status</p>
+                                </div>
+                             </div>
+                          </div>
+                       </div>
+                    </div>
+                 </div>
+
+                 {/* Content Intelligence & Portfolio */}
+                 <div className="grid grid-cols-1 lg:grid-cols-3 gap-10">
+                    <div className="space-y-8">
+                       <Card className="border-none profile-card-shadow rounded-[2rem] p-8 space-y-6">
+                          <h3 className="text-lg font-extrabold flex items-center gap-2">
+                             <Heart className="w-5 h-5 text-primary" />
+                             Professional Identity
+                          </h3>
+                          <div className="space-y-6">
+                             <div className="space-y-3">
+                                <p className="text-[10px] font-extrabold text-muted-foreground uppercase tracking-widest">Niches & Expertise</p>
+                                <div className="flex flex-wrap gap-2">
+                                   {(activeUser.type === 'brand' ? (activeUser as BrandProfile).campaignInterests : (activeUser as InfluencerProfile).niche).map((item, idx) => (
+                                      <Badge key={idx} variant="secondary" className="bg-muted/50 text-foreground border-none font-bold text-[10px] py-1.5 px-3">
+                                         {item}
+                                      </Badge>
+                                   ))}
+                                </div>
+                             </div>
+                             <div className="space-y-3">
+                                <p className="text-[10px] font-extrabold text-muted-foreground uppercase tracking-widest">Values & Interests</p>
+                                <div className="flex flex-wrap gap-2">
+                                   {activeUser.interests?.map((item, idx) => (
+                                      <Badge key={idx} variant="outline" className="border-primary/20 text-primary font-bold text-[10px] py-1.5 px-3">
+                                         {item}
+                                      </Badge>
+                                   ))}
+                                </div>
+                             </div>
+                          </div>
+                       </Card>
+
+                       <Card className="border-none profile-card-shadow rounded-[2rem] p-8 space-y-4">
+                          <h3 className="text-lg font-extrabold">Reach Ecosystem</h3>
+                          <div className="space-y-1">
+                             {[
+                               { label: 'Active Region', value: 'Global / US', icon: Globe },
+                               { label: 'Safety Score', value: '98%', icon: ShieldCheck },
+                               { label: 'Response Rate', value: '< 2 hours', icon: Zap }
+                             ].map((spec, i) => (
+                               <div key={i} className="flex justify-between items-center py-4 border-b border-border/40 last:border-none">
+                                  <div className="flex items-center gap-3 text-muted-foreground">
+                                     <spec.icon className="w-4 h-4" />
+                                     <span className="text-xs font-bold">{spec.label}</span>
+                                  </div>
+                                  <span className="font-extrabold text-xs">{spec.value}</span>
+                               </div>
+                             ))}
+                          </div>
+                       </Card>
+                    </div>
+
+                    <div className="lg:col-span-2 space-y-8">
+                       <Card className="border-none profile-card-shadow rounded-[2rem] overflow-hidden">
+                          <Tabs defaultValue="overview" className="w-full">
+                             <TabsList className="w-full justify-start rounded-none border-b border-border/40 bg-transparent h-16 px-8 gap-10">
+                                {['overview', 'portfolio', 'insights'].map((tab) => (
+                                  <TabsTrigger 
+                                    key={tab}
+                                    value={tab} 
+                                    className="text-xs font-extrabold data-[state=active]:bg-transparent data-[state=active]:shadow-none data-[state=active]:text-primary data-[state=active]:border-b-2 data-[state=active]:border-primary rounded-none h-full transition-all uppercase tracking-widest px-0"
+                                  >
+                                    {tab}
+                                  </TabsTrigger>
+                                ))}
+                             </TabsList>
+
+                             <TabsContent value="overview" className="p-10 space-y-10 focus-visible:ring-0">
+                                <div className="space-y-6">
+                                   <h3 className="text-2xl font-extrabold tracking-tight">Biography</h3>
+                                   <p className="text-muted-foreground leading-relaxed text-lg font-medium">
+                                      {activeUser.description}
+                                   </p>
+                                </div>
+
+                                <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+                                   <div className="p-8 rounded-3xl bg-muted/30 space-y-4">
+                                      <p className="text-[10px] font-extrabold text-primary uppercase tracking-widest">Audience Pulse</p>
+                                      <p className="text-lg font-extrabold leading-tight">
+                                         {activeUser.type === 'brand' 
+                                          ? (activeUser as BrandProfile).targetAudience 
+                                          : (activeUser as InfluencerProfile).audienceDemographics}
+                                      </p>
+                                   </div>
+                                   <div className="p-8 rounded-3xl bg-primary/5 space-y-4">
+                                      <p className="text-[10px] font-extrabold text-primary uppercase tracking-widest">Platform Synergy</p>
+                                      <div className="flex flex-wrap gap-2">
+                                         {(activeUser as any).socialMediaPlatforms?.map((p: string) => (
+                                            <Badge key={p} className="bg-white text-primary border-none shadow-sm px-4 py-1.5 font-bold">{p}</Badge>
+                                         )) || <Badge className="bg-white text-primary border-none shadow-sm px-4 py-1.5 font-bold">Web Native</Badge>}
+                                      </div>
+                                   </div>
+                                </div>
+                             </TabsContent>
+
+                             <TabsContent value="portfolio" className="p-10 space-y-8 focus-visible:ring-0">
+                                <div className="flex justify-between items-center mb-4">
+                                   <div>
+                                      <h3 className="text-2xl font-extrabold tracking-tight">Creative Impact</h3>
+                                      <p className="text-muted-foreground text-sm font-medium">A selection of high-conversion campaigns.</p>
+                                   </div>
+                                   <Button className="rounded-xl font-bold gap-2">
+                                      <Plus className="w-4 h-4" /> Add Work
+                                   </Button>
+                                </div>
+
+                                <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                                   {activeUser.portfolio?.map((item) => (
+                                      <div key={item.id} className="group relative rounded-3xl overflow-hidden aspect-[4/3] shadow-md cursor-pointer">
+                                         <img src={item.imageUrl} alt={item.title} className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" />
+                                         <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-all duration-300 flex flex-col justify-end p-8">
+                                            <h4 className="text-white font-extrabold text-xl mb-1">{item.title}</h4>
+                                            <p className="text-white/70 text-[11px] font-medium mb-4 line-clamp-2">{item.description}</p>
+                                            <Button size="sm" className="w-fit bg-white text-primary hover:bg-white/90 font-extrabold rounded-lg">View Details</Button>
+                                         </div>
+                                      </div>
+                                   ))}
+                                </div>
+                             </TabsContent>
+                          </Tabs>
+                       </Card>
+                    </div>
+                 </div>
+              </div>
+            )}
+
+            {/* Other tabs follow same pattern... */}
             {activeTab === 'discover' && (
               <div className="space-y-8">
-                <div className="space-y-1">
-                  <h1 className="text-3xl font-black tracking-tight">Discovery Ecosystem</h1>
-                  <p className="text-muted-foreground">Find the perfect synergy for your next collaboration.</p>
-                </div>
-
-                <div className="flex flex-wrap gap-4 items-center p-4 bg-white rounded-2xl shadow-sm border">
-                  <div className="flex-1 min-w-[200px] flex items-center gap-3 bg-muted/50 px-4 py-2 rounded-xl border border-transparent focus-within:border-primary/20 transition-all">
-                    <Search className="w-4 h-4 text-muted-foreground" />
-                    <input 
-                      className="bg-transparent border-none focus:outline-none w-full text-sm" 
-                      placeholder="Search profiles..."
-                      value={searchTerm}
-                      onChange={(e) => setSearchTerm(e.target.value)}
-                    />
-                  </div>
-                  <div className="flex gap-2">
-                    <Button variant="outline" className="rounded-xl h-10 text-xs font-bold">Category</Button>
-                    <Button className="rounded-xl h-10 text-xs font-bold shadow-md shadow-primary/20">Apply Filters</Button>
+                <div className="flex justify-between items-end">
+                  <div>
+                    <h1 className="text-4xl font-extrabold tracking-tighter">The Ecosystem</h1>
+                    <p className="text-muted-foreground font-medium mt-1">Connect with the next generation of creators and brands.</p>
                   </div>
                 </div>
 
-                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
                   {(activeUser.type === 'brand' ? MOCK_INFLUENCERS : MOCK_BRANDS).map((profile) => (
-                    <Card key={profile.id} className="overflow-hidden border-none shadow-sm hover:shadow-lg transition-all rounded-3xl bg-white group cursor-pointer">
-                      <div className="h-24 bg-gradient-to-br from-primary/20 to-accent/20"></div>
-                      <CardContent className="p-6 pt-0 relative">
-                        <div className="absolute -top-8 left-6">
-                          <Avatar className="h-16 w-16 border-4 border-white shadow-xl rounded-2xl">
-                            <AvatarImage className="object-cover" src={(profile as any).logo || (profile as any).avatar} />
-                            <AvatarFallback className="text-xl font-black">{profile.name[0]}</AvatarFallback>
-                          </Avatar>
-                        </div>
-                        <div className="mt-10 space-y-3">
-                          <h3 className="text-lg font-black group-hover:text-primary transition-colors">{profile.name}</h3>
-                          <p className="text-xs text-muted-foreground line-clamp-2 font-medium leading-relaxed">{profile.description}</p>
-                          <div className="flex flex-wrap gap-1.5 pt-1">
-                            {(profile.type === 'brand' ? (profile as BrandProfile).campaignInterests : (profile as InfluencerProfile).niche).slice(0, 2).map((tag, idx) => (
-                              <Badge key={idx} variant="secondary" className="bg-primary/5 text-primary text-[9px] font-bold px-2 py-0 border-none">{tag}</Badge>
-                            ))}
+                    <Card key={profile.id} className="group cursor-pointer rounded-[2.5rem] border-none profile-card-shadow bg-white overflow-hidden hover-lift transition-all">
+                      <div className="h-28 bg-gradient-to-br from-primary/20 to-accent/20"></div>
+                      <CardContent className="px-8 pb-8 -mt-12">
+                        <Avatar className="h-20 w-20 border-4 border-white shadow-xl rounded-2xl mb-4">
+                          <AvatarImage src={(profile as any).logo || (profile as any).avatar} className="object-cover" />
+                          <AvatarFallback className="font-bold text-2xl">{profile.name[0]}</AvatarFallback>
+                        </Avatar>
+                        <div className="space-y-4">
+                          <div>
+                            <h3 className="text-xl font-extrabold tracking-tight group-hover:text-primary transition-colors">{profile.name}</h3>
+                            <p className="text-[10px] uppercase font-extrabold text-muted-foreground tracking-widest">{profile.type}</p>
                           </div>
-                          <Button variant="secondary" className="w-full mt-2 h-10 rounded-xl font-bold text-xs bg-muted hover:bg-primary hover:text-white transition-all shadow-none">
-                            View Profile
+                          <p className="text-xs text-muted-foreground font-medium line-clamp-2 leading-relaxed">{profile.description}</p>
+                          <div className="flex flex-wrap gap-2 pt-2">
+                             {(profile.type === 'brand' ? (profile as BrandProfile).campaignInterests : (profile as InfluencerProfile).niche).slice(0, 2).map((tag, idx) => (
+                                <Badge key={idx} variant="secondary" className="bg-primary/5 text-primary border-none text-[9px] font-bold px-2 py-0.5">
+                                  {tag}
+                                </Badge>
+                             ))}
+                          </div>
+                          <Button className="w-full rounded-xl font-bold h-11 bg-muted text-foreground hover:bg-primary hover:text-white border-none shadow-none mt-4 transition-all">
+                             View Identity
                           </Button>
                         </div>
                       </CardContent>
@@ -323,57 +498,56 @@ export default function SynergyLinkApp() {
 
             {activeTab === 'matching' && (
               <div className="space-y-8">
-                <div className="p-8 rounded-3xl bg-gradient-to-r from-primary to-accent text-white relative overflow-hidden shadow-xl">
-                  <div className="relative z-10 space-y-4">
-                    <div className="flex items-center gap-2">
-                      <Sparkles className="w-5 h-5" />
-                      <span className="text-[10px] font-black uppercase tracking-widest text-white/80">AI Matching Engine</span>
-                    </div>
-                    <h1 className="text-3xl font-black tracking-tight">Synergy Optimization</h1>
-                    <p className="text-white/80 max-w-md font-medium text-sm leading-relaxed">We've identified these partners based on shared audience data and campaign conversion history.</p>
-                    <Button 
-                      onClick={runAIRecommendation} 
-                      disabled={loadingAI}
-                      className="bg-white text-primary hover:bg-white/90 font-black rounded-xl h-11 px-8 shadow-lg"
-                    >
-                      {loadingAI ? 'Analyzing...' : 'Refresh Matches'}
-                    </Button>
-                  </div>
-                </div>
+                <Card className="rounded-[2.5rem] bg-gradient-to-r from-primary to-accent p-12 text-white overflow-hidden relative border-none shadow-2xl">
+                   <div className="relative z-10 space-y-6">
+                      <div className="flex items-center gap-2">
+                        <Sparkles className="w-5 h-5" />
+                        <span className="text-[11px] font-extrabold uppercase tracking-widest text-white/80">TrendCollab AI Match</span>
+                      </div>
+                      <h1 className="text-4xl md:text-5xl font-extrabold tracking-tighter leading-none">Sync with Your<br/>Perfect Partner</h1>
+                      <p className="text-white/80 max-w-md font-medium text-lg">Our AI analyzes audience data, engagement metrics, and brand values to find your best matches.</p>
+                      <Button 
+                        onClick={runAIRecommendation} 
+                        disabled={loadingAI}
+                        className="bg-white text-primary hover:bg-white/90 font-extrabold rounded-xl h-14 px-10 shadow-2xl shadow-black/10 text-base"
+                      >
+                        {loadingAI ? 'Scanning Ecosystem...' : 'Generate New Matches'}
+                      </Button>
+                   </div>
+                   <div className="absolute top-0 right-0 w-1/2 h-full bg-white/5 skew-x-12 transform translate-x-20"></div>
+                </Card>
 
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
                   {loadingAI ? (
                     [1,2,3,4].map(i => (
-                      <Card key={i} className="animate-pulse bg-muted/50 h-64 rounded-3xl border-none"></Card>
+                      <Card key={i} className="animate-pulse bg-white rounded-[2rem] h-64 border-none"></Card>
                     ))
                   ) : (
                     recommendations.map((suggestion, idx) => {
                       const partner = (activeUser.type === 'brand' ? MOCK_INFLUENCERS : MOCK_BRANDS).find(p => p.id === suggestion.partnerId) || 
                                      (activeUser.type === 'brand' ? MOCK_INFLUENCERS : MOCK_BRANDS)[0];
                       return (
-                        <Card key={idx} className="rounded-3xl border-none shadow-sm hover:shadow-md transition-all p-6 bg-white overflow-hidden relative">
-                           <div className="absolute top-0 right-0 w-24 h-24 bg-primary/5 rounded-full -mr-12 -mt-12"></div>
+                        <Card key={idx} className="rounded-[2rem] border-none profile-card-shadow p-8 bg-white hover-lift relative group">
+                           <div className="absolute top-8 right-8 text-primary/20 group-hover:text-primary transition-colors">
+                              <Sparkles className="w-8 h-8" />
+                           </div>
                            <div className="space-y-6 relative z-10">
-                              <div className="flex items-center justify-between">
-                                <div className="flex items-center gap-4">
-                                  <Avatar className="h-14 w-14 rounded-xl shadow-lg border-2 border-white">
-                                    <AvatarImage className="object-cover" src={(partner as any).logo || (partner as any).avatar} />
-                                    <AvatarFallback>{suggestion.partnerName[0]}</AvatarFallback>
-                                  </Avatar>
-                                  <div>
-                                    <h3 className="font-black text-lg leading-none">{suggestion.partnerName}</h3>
-                                    <Badge variant="outline" className="mt-2 text-[9px] uppercase border-primary/20 text-primary font-bold">98% Synergy</Badge>
-                                  </div>
+                              <div className="flex items-center gap-5">
+                                <Avatar className="h-16 w-16 rounded-2xl shadow-lg border-2 border-white">
+                                  <AvatarImage className="object-cover" src={(partner as any).logo || (partner as any).avatar} />
+                                  <AvatarFallback className="font-bold">{suggestion.partnerName[0]}</AvatarFallback>
+                                </Avatar>
+                                <div>
+                                  <h3 className="font-extrabold text-xl leading-none">{suggestion.partnerName}</h3>
+                                  <Badge className="mt-2 text-[10px] uppercase border-none bg-green-500/10 text-green-600 font-extrabold tracking-widest">98% Synergy Score</Badge>
                                 </div>
                               </div>
-                              <div className="bg-muted/30 p-4 rounded-2xl text-xs text-muted-foreground italic font-medium">
+                              <div className="bg-muted/40 p-5 rounded-2xl text-sm text-muted-foreground font-medium italic border-l-4 border-primary/20">
                                 "{suggestion.reasonForMatch}"
                               </div>
                               <div className="flex gap-3">
-                                <Button className="flex-1 h-11 rounded-xl font-bold shadow-md shadow-primary/10" onClick={() => handleConnect(suggestion.partnerName)}>
-                                  Connect
-                                </Button>
-                                <Button variant="outline" className="flex-1 h-11 rounded-xl font-bold">Details</Button>
+                                <Button className="flex-1 h-12 rounded-xl font-extrabold shadow-lg shadow-primary/10">Connect</Button>
+                                <Button variant="outline" className="flex-1 h-12 rounded-xl font-bold">See Analysis</Button>
                               </div>
                            </div>
                         </Card>
@@ -383,334 +557,16 @@ export default function SynergyLinkApp() {
                 </div>
               </div>
             )}
-
-            {activeTab === 'profile' && (
-              <div className="space-y-8 animate-in">
-                 {/* Profile Redesign: Clean, Clear, Professional */}
-                 <div className="bg-white shadow-sm border border-border/50 rounded-3xl overflow-hidden">
-                    <div className="h-64 sm:h-80 relative overflow-hidden group">
-                       <img 
-                        src={activeUser.bannerUrl || "https://picsum.photos/seed/default/1200/400"} 
-                        alt="Profile Banner" 
-                        className="w-full h-full object-cover transition-transform duration-[2s] group-hover:scale-105"
-                       />
-                       <div className="absolute inset-0 bg-black/20 group-hover:bg-black/10 transition-colors"></div>
-                       <Button 
-                         variant="secondary" 
-                         size="sm" 
-                         className="absolute bottom-4 right-4 bg-white/90 backdrop-blur-md border-none rounded-xl font-bold"
-                         onClick={() => toast({ title: "Customization", description: "Select a professional banner." })}
-                       >
-                         <Camera className="w-4 h-4 mr-2" />
-                         Update Banner
-                       </Button>
-                    </div>
-
-                    <div className="relative px-6 pb-8 lg:px-10">
-                       <div className="flex flex-col lg:flex-row lg:items-end gap-6">
-                          {/* Avatar - Anchor for layout */}
-                          <div className="-mt-16 sm:-mt-20 flex-shrink-0 relative z-10">
-                             <div className="p-1 bg-white rounded-3xl shadow-xl inline-block">
-                                <Avatar className="h-32 w-32 sm:h-40 sm:w-40 rounded-[1.5rem] border-4 border-white shadow-inner">
-                                  <AvatarImage className="object-cover" src={(activeUser as any).logo || (activeUser as any).avatar} />
-                                  <AvatarFallback className="text-4xl font-black bg-muted">{activeUser.name[0]}</AvatarFallback>
-                                </Avatar>
-                                <div className="absolute bottom-2 right-2 bg-primary p-1.5 rounded-xl border-4 border-white shadow-lg">
-                                   <CheckCircle2 className="w-5 h-5 text-white" />
-                                </div>
-                             </div>
-                          </div>
-
-                          {/* Info Header - Clearly below banner line for visibility */}
-                          <div className="flex-1 space-y-4 pb-1">
-                             <div className="space-y-1">
-                                <div className="flex flex-wrap items-center gap-3">
-                                   <h2 className="text-3xl sm:text-4xl font-black text-foreground tracking-tight">{activeUser.name}</h2>
-                                   <Badge className="bg-primary text-white border-none py-1 px-3 rounded-lg font-black text-[10px] uppercase tracking-widest">{activeUser.type}</Badge>
-                                </div>
-                                <div className="flex items-center gap-2 text-muted-foreground font-bold text-sm">
-                                   <Globe className="w-4 h-4 text-primary" />
-                                   <span>SynergyLink Verified Professional</span>
-                                </div>
-                             </div>
-
-                             {/* Key Metrics */}
-                             <div className="flex flex-wrap items-center gap-6 py-2">
-                                <div className="flex items-center gap-3">
-                                   <div className="p-2 bg-primary/5 rounded-xl">
-                                      <Users className="w-5 h-5 text-primary" />
-                                   </div>
-                                   <div>
-                                      <p className="text-lg font-black leading-none">{activeUser.followers || "1.2M"}</p>
-                                      <p className="text-[9px] text-muted-foreground uppercase font-black tracking-tighter">Followers</p>
-                                   </div>
-                                </div>
-                                <div className="flex items-center gap-3">
-                                   <div className="p-2 bg-accent/5 rounded-xl">
-                                      <TrendingUp className="w-5 h-5 text-accent" />
-                                   </div>
-                                   <div>
-                                      <p className="text-lg font-black leading-none">{activeUser.engagementRate || "8.4%"}</p>
-                                      <p className="text-[9px] text-muted-foreground uppercase font-black tracking-tighter">Engagement</p>
-                                   </div>
-                                </div>
-                             </div>
-                          </div>
-
-                          {/* Action Buttons - Professional Alignment */}
-                          <div className="flex flex-col sm:flex-row gap-3 w-full lg:w-auto pb-2">
-                             <Button 
-                               onClick={() => handleConnect(activeUser.name)}
-                               className="flex-1 lg:flex-none h-12 px-8 rounded-xl bg-primary hover:bg-primary/90 text-white font-black shadow-lg shadow-primary/20 transition-all gap-2"
-                             >
-                                <Plus className="w-5 h-5" />
-                                Connect
-                             </Button>
-                             <Button 
-                               variant="outline" 
-                               className="flex-1 lg:flex-none h-12 px-8 rounded-xl border-2 font-black transition-all gap-2"
-                             >
-                                <Mail className="w-5 h-5" />
-                                Contact
-                             </Button>
-                          </div>
-                       </div>
-                    </div>
-                 </div>
-
-                 <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-                    {/* Identity Sidebar */}
-                    <div className="space-y-6">
-                       <Card className="border-none shadow-sm rounded-3xl bg-white p-6 relative overflow-hidden group">
-                          <div className="absolute top-0 left-0 w-1.5 h-full bg-primary group-hover:w-2 transition-all"></div>
-                          <h3 className="text-lg font-black mb-6 flex items-center gap-2">
-                             <Heart className="w-5 h-5 text-primary" />
-                             Identity & Vision
-                          </h3>
-                          <div className="space-y-6">
-                             <div>
-                                <p className="text-[9px] font-black text-primary uppercase tracking-widest mb-3">Core Interests</p>
-                                <div className="flex flex-wrap gap-2">
-                                   {(activeUser.interests || ['Marketing', 'Strategy']).map((item, idx) => (
-                                      <Badge key={idx} variant="secondary" className="bg-primary/5 text-primary border-none py-1.5 px-3 rounded-lg font-bold text-[10px]">
-                                         {item}
-                                      </Badge>
-                                   ))}
-                                </div>
-                             </div>
-                             {activeUser.type === 'influencer' && (
-                                <div>
-                                   <p className="text-[9px] font-black text-accent uppercase tracking-widest mb-3">Lifestyle & Hobbies</p>
-                                   <div className="flex flex-wrap gap-2">
-                                      {(activeUser as InfluencerProfile).hobbies?.map((item, idx) => (
-                                         <Badge key={idx} variant="outline" className="border-accent/20 text-accent font-bold py-1.5 px-3 rounded-lg bg-accent/5 text-[10px]">
-                                            {item}
-                                         </Badge>
-                                      ))}
-                                   </div>
-                                </div>
-                             )}
-                             {activeUser.type === 'brand' && (
-                                <div>
-                                   <p className="text-[9px] font-black text-accent uppercase tracking-widest mb-3">Brand Values</p>
-                                   <div className="flex flex-wrap gap-2">
-                                      {(activeUser as BrandProfile).values?.map((item, idx) => (
-                                         <Badge key={idx} variant="outline" className="border-accent/20 text-accent font-bold py-1.5 px-3 rounded-lg bg-accent/5 text-[10px]">
-                                            {item}
-                                         </Badge>
-                                      ))}
-                                   </div>
-                                </div>
-                             )}
-                          </div>
-                       </Card>
-
-                       <Card className="border-none shadow-sm rounded-3xl bg-white p-6">
-                          <h3 className="text-lg font-black mb-4">Ecosystem Tier</h3>
-                          <div className="space-y-1">
-                             {[
-                               { label: 'Status', value: 'Active Now', color: 'text-green-500' },
-                               { label: 'Level', value: 'Tier 1 Pro', color: 'text-primary' },
-                               { label: 'Region', value: 'Global', color: 'text-foreground' }
-                             ].map((spec, i) => (
-                               <div key={i} className="flex justify-between items-center py-3 border-b border-border last:border-none">
-                                  <span className="text-muted-foreground font-bold text-xs">{spec.label}</span>
-                                  <span className={cn("font-black text-xs", spec.color)}>{spec.value}</span>
-                               </div>
-                             ))}
-                          </div>
-                       </Card>
-                    </div>
-
-                    {/* Content Intelligence */}
-                    <div className="lg:col-span-2 space-y-6">
-                       <Card className="border-none shadow-sm rounded-3xl bg-white overflow-hidden">
-                          <Tabs defaultValue="about" className="w-full">
-                             <TabsList className="w-full justify-start rounded-none border-b bg-transparent h-14 px-6 gap-8">
-                                {['about', 'portfolio', 'insights'].map((tab) => (
-                                  <TabsTrigger 
-                                    key={tab}
-                                    value={tab} 
-                                    className="text-xs font-black data-[state=active]:bg-transparent data-[state=active]:shadow-none data-[state=active]:text-primary data-[state=active]:border-b-2 data-[state=active]:border-primary rounded-none h-full transition-all uppercase tracking-widest px-0"
-                                  >
-                                    {tab}
-                                  </TabsTrigger>
-                                ))}
-                             </TabsList>
-
-                             <TabsContent value="about" className="p-8 lg:p-10 space-y-8 animate-in focus-visible:ring-0">
-                                <div className="space-y-4">
-                                   <h3 className="text-2xl font-black text-foreground tracking-tight">Professional Bio</h3>
-                                   <p className="text-muted-foreground leading-relaxed text-lg font-medium">
-                                      {activeUser.description}
-                                   </p>
-                                </div>
-
-                                <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-                                   <div className="p-6 rounded-2xl bg-muted/20 border border-primary/5">
-                                      <p className="text-[9px] font-black text-primary uppercase tracking-widest mb-4">
-                                        Focus Area
-                                      </p>
-                                      <div className="flex flex-wrap gap-2">
-                                         {(activeUser.type === 'brand' ? (activeUser as BrandProfile).campaignInterests : (activeUser as InfluencerProfile).niche).map((item, idx) => (
-                                            <Badge key={idx} variant="secondary" className="bg-white text-primary border-primary/10 font-bold py-2 px-4 shadow-sm rounded-lg">{item}</Badge>
-                                         ))}
-                                      </div>
-                                   </div>
-                                   <div className="p-6 rounded-2xl bg-muted/20 border border-primary/5">
-                                      <p className="text-[9px] font-black text-primary uppercase tracking-widest mb-4">
-                                        Target Audience
-                                      </p>
-                                      <p className="text-base font-black leading-relaxed text-foreground/80">
-                                         {activeUser.type === 'brand' 
-                                          ? (activeUser as BrandProfile).targetAudience 
-                                          : (activeUser as InfluencerProfile).audienceDemographics}
-                                      </p>
-                                   </div>
-                                </div>
-                             </TabsContent>
-
-                             <TabsContent value="portfolio" className="p-8 lg:p-10 animate-in focus-visible:ring-0">
-                                <div className="flex flex-col sm:flex-row sm:items-center justify-between mb-10 gap-6">
-                                   <div className="space-y-1">
-                                      <h3 className="text-2xl font-black tracking-tight">Work Showcase</h3>
-                                      <p className="text-muted-foreground text-sm font-medium">Proven impact and creative highlights.</p>
-                                   </div>
-                                   <Button className="rounded-xl h-11 px-6 font-bold text-sm gap-2 shadow-lg shadow-primary/10" onClick={handleUploadWork}>
-                                      <Plus className="w-4 h-4" />
-                                      Add Work
-                                   </Button>
-                                </div>
-
-                                <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-                                   {(activeUser.portfolio || []).map((item) => (
-                                      <div key={item.id} className="group relative rounded-2xl overflow-hidden shadow-md aspect-video cursor-pointer">
-                                         <img 
-                                          src={item.imageUrl} 
-                                          alt={item.title} 
-                                          className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
-                                         />
-                                         <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-all duration-300 flex flex-col justify-end p-6">
-                                            <h4 className="text-white font-black text-xl mb-1">{item.title}</h4>
-                                            {item.description && <p className="text-white/70 text-[10px] line-clamp-2 mb-4 font-medium">{item.description}</p>}
-                                            <Button size="sm" className="w-fit rounded-lg bg-white text-primary hover:bg-white/90 font-bold text-[10px] h-8 px-4">
-                                               Case Study
-                                            </Button>
-                                         </div>
-                                      </div>
-                                   ))}
-                                   {(!activeUser.portfolio || activeUser.portfolio.length === 0) && (
-                                      <div className="col-span-2 py-20 text-center bg-muted/10 rounded-3xl border-2 border-dashed border-muted/30">
-                                         <ImageIcon className="w-10 h-10 text-muted/50 mx-auto mb-4" />
-                                         <h4 className="text-xl font-black mb-2">Build Your Portfolio</h4>
-                                         <p className="text-muted-foreground font-medium max-w-xs mx-auto mb-6 text-sm">Showcase your successful campaigns to attract high-tier partners.</p>
-                                         <Button variant="outline" className="rounded-xl h-10 px-8 font-bold text-xs" onClick={handleUploadWork}>Add First Project</Button>
-                                      </div>
-                                   )}
-                                </div>
-                             </TabsContent>
-
-                             <TabsContent value="insights" className="p-8 lg:p-10 animate-in text-center py-20 focus-visible:ring-0">
-                                <div className="w-16 h-16 bg-primary/5 rounded-2xl flex items-center justify-center mx-auto mb-6">
-                                   <BarChart3 className="w-8 h-8 text-primary" />
-                                </div>
-                                <h3 className="text-2xl font-black mb-2">Data Analytics</h3>
-                                <p className="text-muted-foreground text-base max-w-sm mx-auto leading-relaxed font-medium">
-                                   Campaign performance data and audience insights will be available once your first partnership goes live.
-                                </p>
-                             </TabsContent>
-                          </Tabs>
-                       </Card>
-                    </div>
-                 </div>
-              </div>
-            )}
-
-            {activeTab === 'messages' && (
-              <Card className="rounded-3xl overflow-hidden border-none shadow-xl h-[70vh] flex flex-col bg-white animate-in">
-                 <div className="p-4 border-b flex items-center justify-between bg-white/50 backdrop-blur-md">
-                    <div className="flex items-center gap-3">
-                       <Avatar className="h-10 w-10 rounded-xl">
-                          <AvatarImage src="https://picsum.photos/seed/chat/100/100" />
-                          <AvatarFallback>AR</AvatarFallback>
-                       </Avatar>
-                       <div>
-                          <p className="font-bold text-sm">Alex Rivers</p>
-                          <div className="flex items-center gap-1.5">
-                             <span className="w-2 h-2 bg-green-500 rounded-full"></span>
-                             <span className="text-[9px] font-black text-muted-foreground uppercase tracking-widest">Online</span>
-                          </div>
-                       </div>
-                    </div>
-                    <Button variant="ghost" size="icon" className="rounded-xl"><Plus className="w-5 h-5" /></Button>
-                 </div>
-                 
-                 <div className="flex-1 overflow-y-auto p-6 space-y-6 bg-muted/10">
-                    {MOCK_MESSAGES.map((msg) => (
-                      <div key={msg.id} className={cn("flex", msg.senderId === activeUser.id ? 'justify-end' : 'justify-start')}>
-                        <div className={cn(
-                          "max-w-[75%] rounded-2xl p-4 text-sm shadow-sm",
-                          msg.senderId === activeUser.id 
-                            ? 'bg-primary text-white rounded-tr-none' 
-                            : 'bg-white rounded-tl-none border border-border/50'
-                        )}>
-                          <p className="font-medium leading-relaxed">{msg.content}</p>
-                          <p className={cn(
-                            "text-[8px] font-bold uppercase mt-2 opacity-70",
-                            msg.senderId === activeUser.id ? 'text-right' : 'text-left'
-                          )}>
-                            {new Date(msg.timestamp).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
-                          </p>
-                        </div>
-                      </div>
-                    ))}
-                 </div>
-
-                 <div className="p-4 border-t bg-white">
-                    <div className="flex gap-2 items-center bg-muted/30 p-2 rounded-xl">
-                       <input 
-                        className="flex-1 bg-transparent border-none focus:outline-none text-sm px-3" 
-                        placeholder="Type a message..."
-                       />
-                       <Button size="icon" className="rounded-lg bg-primary w-10 h-10 shadow-lg shadow-primary/20">
-                          <Sparkles className="w-4 h-4 text-white" />
-                       </Button>
-                    </div>
-                 </div>
-              </Card>
-            )}
-
           </div>
         </div>
       </main>
 
-      {/* Mobile Nav */}
-      <nav className="md:hidden sticky bottom-0 bg-white border-t flex justify-around items-center p-3 z-50">
+      {/* Mobile Bar */}
+      <nav className="md:hidden sticky bottom-0 bg-white/90 backdrop-blur-md border-t px-6 py-4 flex justify-between items-center z-50">
         {[
           { id: 'dashboard', icon: LayoutDashboard },
           { id: 'discover', icon: MousePointer2 },
           { id: 'matching', icon: Sparkles },
-          { id: 'messages', icon: MessageSquare },
           { id: 'profile', icon: UserCircle },
         ].map((item) => (
           <Button
@@ -718,8 +574,8 @@ export default function SynergyLinkApp() {
             variant="ghost"
             size="icon"
             className={cn(
-              "rounded-xl transition-all",
-              activeTab === item.id ? 'text-primary bg-primary/10' : 'text-muted-foreground'
+              "rounded-xl transition-all h-12 w-12",
+              activeTab === item.id ? 'text-primary bg-primary/5' : 'text-muted-foreground'
             )}
             onClick={() => setActiveTab(item.id)}
           >

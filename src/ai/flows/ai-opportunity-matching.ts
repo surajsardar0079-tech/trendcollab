@@ -1,6 +1,6 @@
 'use server';
 /**
- * @fileOverview An AI agent for matching brands with influencers or vice versa.
+ * @fileOverview An AI agent for matching brands with influencers or vice versa on the TrendCollab platform.
  *
  * - aiOpportunityMatching - A function that handles the collaboration matching process.
  * - MatchingInput - The input type for the aiOpportunityMatching function.
@@ -60,7 +60,7 @@ const aiOpportunityMatchingPrompt = ai.definePrompt({
   name: 'aiOpportunityMatchingPrompt',
   input: {schema: MatchingInputSchema},
   output: {schema: MatchingOutputSchema},
-  prompt: `You are an AI-powered collaboration matching assistant for SynergyLink, a platform connecting brands and influencers.
+  prompt: `You are an AI-powered collaboration matching assistant for TrendCollab, a premier platform connecting brands and influencers.
 Your goal is to analyze a requester's profile and a list of potential partners to suggest the most relevant collaboration opportunities.
 
 Identify up to 5 best matches based on shared interests, complementary audience demographics, campaign requirements, and overall synergy.
