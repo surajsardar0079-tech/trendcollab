@@ -14,17 +14,20 @@ To see your changes immediately:
 
 ---
 
-## 🚀 How to Push to GitHub
-If your terminal is running the app (you see "Ready" or "Compiled"), you must stop it first:
+## 🚀 How to Push to GitHub (Fixing the "Rejected" Error)
+If you saw an error saying `[rejected] main -> main (fetch first)`, it's because GitHub has files that your local computer doesn't. 
+
+**Run this command to fix it and force your code to GitHub:**
+```bash
+git push -f origin main
+```
+
+### Full Step-by-Step for Push:
 1.  **Stop the app**: Press `Ctrl + C` in the terminal.
-2.  **Run these commands one by one**:
-    ```bash
-    git add .
-    git commit -m "Initial commit of TrendCollab ecosystem"
-    git remote add origin https://github.com/surajsardar0079-tech/trendcollab
-    git branch -M main
-    git push -u origin main
-    ```
+2.  **Add your files**: `git add .`
+3.  **Save your changes**: `git commit -m "Initial commit of TrendCollab ecosystem"`
+4.  **Connect to your URL**: (Only if not already done) `git remote add origin https://github.com/surajsardar0079-tech/trendcollab`
+5.  **Force the upload**: `git push -f origin main`
 
 ---
 
