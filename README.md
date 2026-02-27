@@ -6,7 +6,7 @@ TrendCollab is a high-end, secure platform connecting trend-setting brands with 
 You don't need a paid plan to test the app right here in the studio.
 
 1.  **Open the Terminal**: Click the **Terminal** tab at the bottom or press `Ctrl + \``.
-2.  **Start the App**: Type this command and press Enter:
+2.  **Start the App**: Type this exact command and press Enter:
     ```bash
     npm run dev
     ```
@@ -18,6 +18,7 @@ You don't need a paid plan to test the app right here in the studio.
 If you want to save your progress permanently:
 
 ### Step 1: Add your files
+Type these one by one in the terminal:
 ```bash
 git add .
 git commit -m "Initial commit of TrendCollab ecosystem"
