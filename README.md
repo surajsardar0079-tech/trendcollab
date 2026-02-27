@@ -3,23 +3,23 @@
 
 TrendCollab is a high-end, secure platform connecting trend-setting brands with top-tier influencers using AI-powered matching and escrow-protected syncs.
 
-## 🛠️ How to Test Locally (FREE)
-You don't need a paid plan to test the app right here in the studio.
+## 🛠️ How to View Your App (FINAL OUTPUT)
+Once your terminal is running, follow these steps to see the result:
 
-1.  **Open the Terminal**: Click the **Terminal** tab at the bottom or press `Ctrl + \``.
-2.  **Start the App**: Type this exact command and press Enter (do NOT type `bash` first):
+1.  **Start the Server**: In the **Terminal**, type:
     ```bash
     npm run dev
     ```
-3.  **Preview**: Once it starts, click the local link (e.g., `http://localhost:9003`) or click the **Preview** button in the Studio toolbar.
+2.  **Wait for "Ready"**: Wait until the terminal says "Ready in X.Xs" and "Compiling...".
+3.  **Open Preview**: Click the **Preview** button in the top toolbar of Firebase Studio (next to the project name) or click the local link in the terminal: `http://localhost:9003`.
 
 ---
 
 ## 🚀 Final Steps to Push to GitHub
-If you want to save your progress permanently to your GitHub repository:
+If you want to save your progress permanently:
 
 ### Step 1: Add and Commit
-Type these one by one in the terminal (do NOT type `bash` or triple backticks):
+Type these one by one in the terminal (do NOT type `bash`):
 ```bash
 git add .
 git commit -m "Initial commit of TrendCollab ecosystem"

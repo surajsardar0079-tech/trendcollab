@@ -1,3 +1,4 @@
+
 "use client"
 
 import React, { useState, useEffect } from 'react';
@@ -54,7 +55,8 @@ import {
   Star,
   Users,
   Loader2,
-  AlertCircle
+  AlertCircle,
+  Activity
 } from "lucide-react";
 import { MOCK_BRANDS, MOCK_INFLUENCERS, MOCK_PARTNERSHIPS } from '@/lib/mock-data';
 import { UserProfile, BrandProfile, InfluencerProfile, Partnership } from '@/lib/types';
@@ -334,11 +336,11 @@ export default function SynergyLinkApp() {
               <div className="space-y-4">
                 <h1 className="text-4xl font-black tracking-tight text-foreground">Welcome to TrendCollab</h1>
                 <p className="text-lg text-muted-foreground font-medium max-w-2xl leading-relaxed">
-                  The first AI-powered "Middleman" platform designed to eliminate risk in brand-influencer collaborations. We provide the safety, so you can provide the reach.
+                  The first AI-powered "Middleman" platform designed to eliminate risk in brand-influencer collaborations.
                 </p>
               </div>
 
-              <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 mb-8">
+              <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
                 <Card className="lg:col-span-2 rounded-[2.5rem] border-none profile-card-shadow bg-white overflow-hidden p-10 flex flex-col md:flex-row items-center gap-10 relative">
                   <div className="space-y-6 flex-1 relative z-10">
                     <div className="inline-flex items-center gap-2 bg-primary/10 text-primary px-4 py-1.5 rounded-full">
@@ -372,46 +374,36 @@ export default function SynergyLinkApp() {
                   </div>
                 </Card>
 
-                <Card className="rounded-[2.5rem] border-none profile-card-shadow bg-primary text-white p-10 relative overflow-hidden flex flex-col justify-between">
-                  <div className="absolute top-0 right-0 p-8 opacity-10">
-                    <Users className="w-32 h-32" />
-                  </div>
-                  <div className="relative z-10 space-y-4">
-                     <h3 className="text-2xl font-black tracking-tight">Beta Objectives</h3>
-                     <p className="text-white/80 text-sm font-medium leading-relaxed">
-                       Help us stress-test the sync architecture. Report malfunctions to earn exclusive early-adopter rewards.
-                     </p>
-                  </div>
-                  <div className="relative z-10 pt-6">
-                    <ul className="space-y-3">
+                <div className="space-y-8">
+                  <Card className="rounded-[2.5rem] border-none profile-card-shadow bg-white p-8 relative overflow-hidden flex flex-col justify-between h-full">
+                    <div className="flex items-center justify-between mb-4">
+                      <h3 className="text-lg font-black tracking-tight flex items-center gap-2">
+                        <Activity className="w-5 h-5 text-primary" />
+                        Live Sync Feed
+                      </h3>
+                      <Badge variant="outline" className="animate-pulse text-[9px] font-bold border-green-500/20 text-green-500 bg-green-500/5 uppercase">Real-time</Badge>
+                    </div>
+                    <div className="space-y-5">
                       {[
-                        "Verify Escrow Logic",
-                        "Audit AI Matches",
-                        "Test Chat Latency",
-                        "Live Sync Dashboard"
-                      ].map((item, idx) => (
-                        <li key={idx} className="flex items-center gap-3 text-xs font-bold">
-                          <CheckCircle2 className="w-4 h-4 text-white/40" /> {item}
-                        </li>
+                        { user: "EcoWear", action: "locked escrow", target: "Alex Rivers", time: "2m ago" },
+                        { user: "Sarah Tech", action: "verified sync", target: "TechFlow", time: "15m ago" },
+                        { user: "Minimalist", action: "requested sync", target: "OrganicBox", time: "1h ago" }
+                      ].map((item, i) => (
+                        <div key={i} className="flex items-start gap-3 border-b border-border/40 pb-4 last:border-0 last:pb-0">
+                          <Avatar className="h-8 w-8 rounded-lg">
+                            <AvatarImage src={`https://picsum.photos/seed/act${i}/100/100`} />
+                          </Avatar>
+                          <div className="space-y-1">
+                            <p className="text-[11px] font-medium leading-none">
+                              <span className="font-extrabold text-foreground">{item.user}</span> {item.action} with <span className="font-extrabold text-foreground">{item.target}</span>
+                            </p>
+                            <span className="text-[9px] text-muted-foreground font-bold uppercase tracking-wider">{item.time}</span>
+                          </div>
+                        </div>
                       ))}
-                    </ul>
-                  </div>
-                </Card>
-              </div>
-
-              <div className="flex flex-col md:flex-row justify-between items-start md:items-end gap-4">
-                <div>
-                  <h1 className="text-4xl font-extrabold tracking-tighter">Hi, {activeUserProfile.name.split(' ')[0]}</h1>
-                  <p className="text-muted-foreground font-medium mt-1">Beta sync protection is active for your account.</p>
-                </div>
-                <div className="flex gap-3">
-                  <Button variant="outline" className="rounded-xl h-12 font-bold px-6 border-2">
-                     Beta Logs
-                  </Button>
-                  <Button size="lg" className="rounded-xl h-12 font-bold px-6 shadow-lg shadow-primary/20 hover-lift transition-all">
-                    <Plus className="w-5 h-5 mr-2" />
-                    New Campaign
-                  </Button>
+                    </div>
+                    <Button variant="ghost" size="sm" className="w-full mt-4 text-[10px] font-black uppercase tracking-widest text-muted-foreground hover:text-primary">View Full Audit Log</Button>
+                  </Card>
                 </div>
               </div>
 
@@ -534,7 +526,7 @@ export default function SynergyLinkApp() {
         </div>
       </main>
 
-      {/* Onboarding Dialog for Real Users */}
+      {/* Onboarding Dialog */}
       <Dialog open={onboardingOpen} onOpenChange={setOnboardingOpen}>
         <DialogContent className="sm:max-w-[500px] rounded-[2rem] p-10">
           <DialogHeader className="text-center space-y-4">
@@ -543,7 +535,7 @@ export default function SynergyLinkApp() {
             </div>
             <DialogTitle className="text-3xl font-black tracking-tighter">Complete Your Profile</DialogTitle>
             <DialogDescription className="text-muted-foreground font-medium text-base">
-              To participate in the beta ecosystem, we need to know who you are. This data is stored securely in Firestore.
+              To participate in the beta ecosystem, we need to know who you are.
             </DialogDescription>
           </DialogHeader>
           <form onSubmit={handleOnboardingSubmit} className="space-y-6 pt-4">
@@ -750,9 +742,7 @@ function ProfileSection({ profile, isOwner, onJoin, user }: { profile: UserProfi
                          <h4 className="text-sm font-extrabold uppercase tracking-widest text-primary flex items-center gap-2">
                             <Target className="w-4 h-4" /> Goal & Mission
                          </h4>
-                         <p className="text-sm text-muted-foreground font-medium leading-relaxed">
-                            {profile.type === 'brand' ? 'Driving ethical market growth.' : 'Creating authentic, conscious content.'}
-                         </p>
+                         <p className="text-sm text-muted-foreground font-medium leading-relaxed"> drive ethical market growth. </p>
                       </div>
                       <div className="space-y-4">
                          <h4 className="text-sm font-extrabold uppercase tracking-widest text-primary flex items-center gap-2">
